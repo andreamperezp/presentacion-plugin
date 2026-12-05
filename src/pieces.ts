@@ -1,139 +1,134 @@
-// Piezas de Instagram reconstruidas en HTML a partir de los PDF de la propuesta.
+// Piezas de Instagram reconstruidas en HTML a partir de los PDF de cada ruta.
 // Cada pieza es 4:5 y escala por el ancho de su caja (unidades cqw en style.css), así se ve igual
 // en el lienzo de escritorio, en una tablet o en un móvil.
 import { arrow, circle, strike } from './marks'
 
 const img = (name: string, cls = '') => `<img class="${cls}" src="./img/${name}.webp" alt="" decoding="async" />`
-const firmaD1 = `<span class="d1-firma"><b>Gaby</b> <span>SIN FRONTERAS</span></span>`
+const box = (html: string) => `<div class="piece-box">${html}</div>`
 
-/* ───────────── Dirección 01 · Cuaderno de análisis ───────────── */
+/* ───────────── Ruta A · Autoridad editorial ───────────── */
 
-export const d1Claridad = `
-  <div class="piece-box"><article class="piece d1 d1-claridad">
-    <div class="d1-claridad-photo">${img('gaby-telefono-color')}<span class="d1-tag">01 · CLARIDAD</span></div>
-    <div class="d1-claridad-body">
-      <h4 class="d1-h">Tener clientes no significa tener un negocio <u>bien organizado</u>.</h4>
-      <p class="d1-p">Vender es la primera señal. Sostenerlo pide orden.</p>
-      <footer class="d1-foot">${firmaD1}<span>@gabysinfronteras</span></footer>
-    </div>
-  </article></div>`
-
-export const d1Portada = `
-  <div class="piece-box"><article class="piece d1 d1-portada">
-    <header class="d1-folio"><span class="ac">02 · CRITERIO</span><span>1 / 5</span></header>
-    <h4 class="d1-h">Tres preguntas <u>antes</u> de invertir más dinero en publicidad.</h4>
-    <p class="d1-p">El marketing amplifica lo que ya existe en tu negocio. Primero revisa qué va a amplificar.</p>
-    <footer class="d1-foot">${firmaD1}<span>Desliza →</span></footer>
-  </article></div>`
-
-export const d1Pregunta = `
-  <div class="piece-box"><article class="piece d1 d1-pregunta">
-    <header class="d1-folio"><span class="ac">PREGUNTA 1 DE 3</span><span>2 / 5</span></header>
-    <span class="d1-num">01</span>
-    <h4 class="d1-h">¿Tus clientes <u>regresan</u>?</h4>
-    <p class="d1-p">Si la experiencia no los trae de vuelta, más publicidad solo trae más gente que no vuelve.</p>
-    <aside class="d1-nota"><span class="ac">NOTA DE GABY</span><em>«¿De qué sirve llenar un negocio si la experiencia del cliente no garantiza que quiera regresar?»</em></aside>
-  </article></div>`
-
-export const d1Opinion = `
-  <div class="piece-box"><article class="piece d1 d1-opinion">
-    <header class="d1-folio d1-folio--rule"><span class="ac">02 · CRITERIO</span><span>OPINIÓN</span></header>
-    <span class="d1-quote">«</span>
-    <h4 class="d1-h">Que una estrategia funcione para otra empresa <u>no significa que sea adecuada</u> para la tuya.</h4>
-    <p class="d1-p">Cada negocio tiene su operación, su equipo y sus números. Copiar sin entender es decidir a ciegas.</p>
-    <footer class="d1-autor">${img('gaby-mirada-bn', 'd1-avatar')}<span><em>Gaby Rivero</em><small>Empresaria · Gaby Sin Fronteras</small></span></footer>
-  </article></div>`
-
-export const d1Entiende = `
-  <div class="piece-box"><article class="piece d1 d1-entiende">
-    <div class="d1-entiende-photo">${img('gaby-rayas-color')}<span class="d1-tag">01 · CLARIDAD</span></div>
-    <div class="d1-entiende-body">
-      <h4 class="d1-h">Antes de hacer más, <u>entiende</u> qué necesita tu negocio.</h4>
-      ${firmaD1}
-    </div>
-  </article></div>`
-
-/* ───────────── Dirección 02 · Cuaderno corregido ───────────── */
-
-export const d2Entiende = `
-  <div class="piece-box"><article class="piece d2 d2-entiende">
-    <header class="d2-folio"><span>SERIE<br />ORDENAR LA CASA</span><span>01 · CLARIDAD</span></header>
-    <h4 class="d2-h">ANTES DE<br />HACER MÁS.<br /><span class="hl">ENTIENDE</span></h4>
-    <div class="d2-entiende-paper"></div>
-    ${img('gaby-telefono-recorte', 'd2-entiende-cut')}
-    <div class="d2-entiende-apoyo">
+export const aEntiende = box(`
+  <article class="piece ra a-entiende">
+    <header class="a-folio"><span>SERIE<br />ORDENAR LA CASA</span><span>01 · CLARIDAD</span></header>
+    <h4 class="a-h">ANTES DE<br />HACER MÁS.<br /><span class="hl">ENTIENDE</span></h4>
+    <div class="a-entiende-paper"></div>
+    ${img('gaby-telefono-recorte', 'a-entiende-cut')}
+    <div class="a-entiende-apoyo">
       <span class="script">empieza aquí</span>
       <p>qué necesita<br />tu negocio antes<br />de invertir en él.</p>
       <small>@gabysinfronteras</small>
     </div>
-  </article></div>`
+  </article>`)
 
-export const d2Error = `
-  <div class="piece-box"><article class="piece d2 d2-error">
-    <header class="d2-folio"><span>ERROR COMÚN Nº 1</span><span>02 · CRITERIO</span></header>
-    <h4 class="d2-h">NECESITO<br /><span class="d2-mas">MÁS${circle()}${strike()}</span><br />CLIENTES.</h4>
-    ${arrow('d2-error-arrow')}
-    <span class="script d2-error-script">que vuelvan<br />los que ya tengo.</span>
-    <p class="d2-apoyo">Atraer gente nueva no sirve si la experiencia no la hace volver.</p>
-    <small class="d2-handle">@gabysinfronteras</small>
-  </article></div>`
+export const aError = box(`
+  <article class="piece ra a-error">
+    <header class="a-folio"><span>ERROR COMÚN Nº 1</span><span>02 · CRITERIO</span></header>
+    <h4 class="a-h">NECESITO<br /><span class="a-mas">MÁS${circle()}${strike()}</span><br />CLIENTES.</h4>
+    ${arrow('a-error-arrow')}
+    <span class="script a-error-script">que vuelvan<br />los que ya tengo.</span>
+    <p class="a-apoyo">Atraer gente nueva no sirve si la experiencia no la hace volver.</p>
+    <small class="a-handle">@gabysinfronteras</small>
+  </article>`)
 
-export const d2Nota = `
-  <div class="piece-box"><article class="piece d2 d2-nota">
-    <header class="d2-folio"><span>02 · CRITERIO</span></header>
-    <div class="d2-coma">
+export const aNota = box(`
+  <article class="piece ra a-nota">
+    <header class="a-folio"><span>02 · CRITERIO</span></header>
+    <div class="a-coma">
       <b>Nota de Gaby:</b>
       <em>«No todos los negocios necesitan más publicidad. Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.»</em>
       <span><b>Gaby Rivero</b><br />Empresaria · @gabysinfronteras</span>
     </div>
-    <span class="d2-ordena">ORDENA</span>
-    ${img('gaby-rayas-recorte', 'd2-nota-cut')}
-  </article></div>`
+    <span class="a-ordena">ORDENA</span>
+    ${img('gaby-rayas-recorte', 'a-nota-cut')}
+  </article>`)
 
-export const d2Doble = `
-  <div class="piece-box"><article class="piece d2 d2-doble">
-    <header class="d2-folio"><span>02 · CRITERIO</span><span class="gr">LEE LO OSCURO</span></header>
-    <h4 class="d2-h">ORDENA <i>TU</i><br /><i>NEGOCIO</i><br />ANTES DE<br /><span class="d2-sel">INVERTIR</span> <i>EN</i><br /><i>MÁS PUBLICIDAD.</i></h4>
-    <p class="d2-apoyo">El marketing amplifica lo que ya existe en tu negocio: lo bueno y lo malo.</p>
-    <small class="d2-handle">@gabysinfronteras</small>
-  </article></div>`
+export const aDoble = box(`
+  <article class="piece ra a-doble">
+    <header class="a-folio"><span>02 · CRITERIO</span><span class="gr">LEE LO OSCURO</span></header>
+    <h4 class="a-h">ORDENA <i>TU</i><br /><i>NEGOCIO</i><br />ANTES DE<br /><span class="a-sel">INVERTIR</span> <i>EN</i><br /><i>MÁS PUBLICIDAD.</i></h4>
+    <p class="a-apoyo">El marketing amplifica lo que ya existe en tu negocio: lo bueno y lo malo.</p>
+    <small class="a-handle">@gabysinfronteras</small>
+  </article>`)
 
-export const d2Criterio = `
-  <div class="piece-box"><article class="piece d2 d2-criterio">
-    ${img('gaby-lentes-bn', 'd2-criterio-photo')}
-    <span class="d2-criterio-tag">CRITERIO</span>
-    <div class="d2-criterio-body">
-      <p class="d2-criterio-intro">Tres pasos antes de cualquier decisión:</p>
-      <p class="d2-paso"><i>01.</i>ENTENDER</p>
+export const aCriterio = box(`
+  <article class="piece ra a-criterio">
+    ${img('gaby-lentes-bn', 'a-criterio-photo')}
+    <span class="a-criterio-tag">CRITERIO</span>
+    <div class="a-criterio-body">
+      <p class="a-criterio-intro">Tres pasos antes de cualquier decisión:</p>
+      <p class="a-paso"><i>01.</i>ENTENDER</p>
       <small>Qué está pasando de verdad en tu negocio.</small>
-      <p class="d2-paso"><i>02.</i>PRIORIZAR</p>
+      <p class="a-paso"><i>02.</i>PRIORIZAR</p>
       <small>Qué conviene resolver primero.</small>
-      <p class="d2-paso"><i>03.</i>ACTUAR</p>
+      <p class="a-paso"><i>03.</i>ACTUAR</p>
       <small>Con una acción concreta, no con más gasto.</small>
     </div>
-  </article></div>`
+  </article>`)
 
-/* ───────────── Perfil de Instagram: rejilla de cada dirección ───────────── */
+export const gridA = `
+  <div class="tile t-profundo ra"><span class="t-big">01</span>${img('gaby-telefono-recorte', 't-cut')}</div>
+  <div class="tile t-blanco ra"><p class="a-h">NECESITO<br /><span class="t-strike">MÁS${strike()}</span></p><span class="script">que vuelvan</span></div>
+  <div class="tile t-tinta ra"><span class="t-coma"></span><p class="a-h t-ordena">ORDENA</p></div>
+  <div class="tile ra t-criterio">${img('gaby-lentes-bn')}<span>CRITERIO</span></div>
+  <div class="tile t-profundo ra"><span class="script t-center">ordena primero</span></div>
+  <div class="tile t-blanco ra"><p class="a-h t-right">ORDENA <i>TU</i><br /><i>NEGOCIO</i><br />ANTES DE<br />INVERTIR</p></div>
+  <div class="tile t-tinta ra">${img('gaby-rayas-bn')}</div>
+  <div class="tile t-resaltador ra"><p class="a-h"><span class="t-big t-ink">03</span><br />ACTUAR</p></div>
+  <div class="tile t-blanco ra"><p class="a-h t-box">INVERTIR</p></div>`
 
-export const gridD1 = `
-  <div class="tile t-tinta d1"><p class="d1-h">¿Diriges o solo apagas urgencias?</p></div>
-  <div class="tile">${img('gaby-telefono-color')}</div>
-  <div class="tile t-papel d1"><span class="ac">01 · CLARIDAD</span><p class="d1-h">Tener clientes no es tener un negocio ordenado.</p></div>
-  <div class="tile t-papel d1"><span class="d1-quote">«</span><p class="d1-h">Lo que funciona en otra empresa no siempre sirve en la tuya.</p></div>
-  <div class="tile t-tinta d1"><span class="ac">02 · CRITERIO · 1/5</span><p class="d1-h">Tres preguntas antes de invertir en publicidad.</p></div>
-  <div class="tile">${img('gaby-mirada-bn')}</div>
-  <div class="tile">${img('gaby-rayas-color')}</div>
-  <div class="tile t-papel d1 t-lista"><span class="ac">03 · APLICACIÓN</span><p>01 ¿Regresan?</p><p>02 ¿Hay ganancia?</p><p>03 ¿Aguanta?</p></div>
-  <div class="tile t-marcador d1"><p class="d1-h">Ordena antes de invertir.</p></div>`
+/* ───────────── Ruta B · De frente y de cerca ───────────── */
 
-export const gridD2 = `
-  <div class="tile t-profundo d2"><span class="t-big">01</span>${img('gaby-telefono-recorte', 't-cut')}</div>
-  <div class="tile t-blanco d2"><p class="d2-h">NECESITO<br /><span class="t-strike">MÁS${strike()}</span></p><span class="script">que vuelvan</span></div>
-  <div class="tile t-tinta d2"><span class="t-coma"></span><p class="d2-h t-ordena">ORDENA</p></div>
-  <div class="tile d2 t-criterio">${img('gaby-lentes-bn')}<span>CRITERIO</span></div>
-  <div class="tile t-profundo d2"><span class="script t-center">ordena primero</span></div>
-  <div class="tile t-blanco d2"><p class="d2-h t-right">ORDENA <i>TU</i><br /><i>NEGOCIO</i><br />ANTES DE<br />INVERTIR</p></div>
-  <div class="tile t-tinta d2">${img('gaby-rayas-bn')}</div>
-  <div class="tile t-resaltador d2"><p class="d2-h"><span class="t-big t-ink">03</span><br />ACTUAR</p></div>
-  <div class="tile t-blanco d2"><p class="d2-h t-box">INVERTIR</p></div>`
+const bFolio = (left: string, right = '@GABYSINFRONTERAS') => `<header class="b-folio"><span>${left}</span><span>${right}</span></header>`
 
+export const bHola = box(`
+  <article class="piece rb b-hola">
+    ${bFolio('DE FRENTE · 01')}
+    <h4 class="b-h">HOLA,<br />SOY<br />GABY.</h4>
+    ${img('b-estudio-recorte', 'b-hola-cut')}
+    <div class="b-hola-foot">
+      <p class="b-it">Empresaria. Inmigrante.<br />Empecé desde cero.</p>
+      <small class="b-mono">::: Criterio para dueños de negocio</small>
+    </div>
+  </article>`)
+
+export const bAuto = box(`
+  <article class="piece rb b-auto">
+    <div class="b-auto-photo">${img('b-auto')}
+      <ul class="b-notes"><li>::: Mamá de 3</li><li>::: Esposa</li><li>::: Empresaria</li><li>::: Creadora de contenido</li><li>::: Empezó de cero en 2016</li></ul>
+    </div>
+    <div class="b-auto-body">
+      <h4 class="b-h">HACER MEJOR,<br />NO MÁS.</h4>
+      <p class="b-it">«No siempre necesitamos hacer más, sino hacer mejor lo que ya estamos haciendo.»</p>
+      ${bFolio('DE CERCA · 02')}
+    </div>
+  </article>`)
+
+export const bCuesta = box(`
+  <article class="piece rb b-cuesta">
+    ${img('b-pared-rosa-beso', 'b-full')}
+    ${bFolio('DE CERCA · 03')}
+    <div class="b-hoja">
+      <h4 class="b-h">SÉ LO QUE<br />CUESTA EMPEZAR<br />DE CERO.</h4>
+      <small class="b-mono">Por eso hablo de orden, no de atajos.</small>
+    </div>
+  </article>`)
+
+export const bOpinion = box(`
+  <article class="piece rb b-opinion">
+    ${bFolio('DE FRENTE · OPINIÓN', '06')}
+    <h4 class="b-q">¿De qué sirve vender más si tus números no son rentables?</h4>
+    <p class="b-apoyo">Antes de buscar más ventas, revisa cuánto te deja cada una.</p>
+    <footer class="b-autor"><span class="b-avatar">${img('b-estudio-recorte')}</span><span><b>Gaby Rivero</b><small class="b-mono">Empresaria · @gabysinfronteras</small></span></footer>
+  </article>`)
+
+export const gridB = `
+  <div class="tile t-estudio rb"><p class="b-h t-hola">HOLA,<br />SOY<br />GABY.</p>${img('b-estudio-recorte', 't-cut-b')}</div>
+  <div class="tile rb">${img('b-auto')}</div>
+  <div class="tile t-beet rb"><p class="b-q">¿De qué sirve vender más si tus números no son rentables?</p></div>
+  <div class="tile rb">${img('b-pared-rosa-beso')}<p class="t-hoja">SÉ LO QUE CUESTA EMPEZAR DE CERO.</p></div>
+  <div class="tile t-estudio rb"><p class="b-h t-nota">Nota de una empresaria.</p>${img('gaby-telefono-recorte', 't-cut-b')}</div>
+  <div class="tile rb t-detras">${img('b-detras-camara')}<p><b>Lo que ves</b><i>se construye detrás.</i></p></div>
+  <div class="tile rb t-evento">${img('b-evento')}<p class="b-h">3 cosas que aprendí empezando de cero</p></div>
+  <div class="tile t-azul rb"><small class="b-mono">::: dato verificado</small><p class="b-h t-dato">[00%]</p></div>
+  <div class="tile rb">${img('b-pared-rosa')}</div>`

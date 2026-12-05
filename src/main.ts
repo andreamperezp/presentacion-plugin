@@ -1,9 +1,13 @@
 import '@fontsource-variable/archivo/wdth.css'
 import '@fontsource/anton/400.css'
-import '@fontsource/newsreader/500.css'
-import '@fontsource/newsreader/600.css'
 import '@fontsource/newsreader/400-italic.css'
-import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource-variable/inter-tight/wght.css'
+import '@fontsource-variable/inter-tight/wght-italic.css'
+import '@fontsource/dm-mono/400.css'
+import '@fontsource/dm-mono/500.css'
+import '@fontsource/instrument-serif/400.css'
+import '@fontsource/instrument-serif/400-italic.css'
+import '@fontsource-variable/manrope/wght.css'
 import '@fontsource/herr-von-muellerhoff/400.css'
 import './style.css'
 
@@ -56,7 +60,7 @@ app.innerHTML = `
   ${slideDefs
     .map(
       (s, i) => `
-    <section class="panel ${s.theme === 'light' ? 'is-light' : ''}" id="${s.id}" style="--bg:${s.bg};z-index:${i + 1}" aria-label="${s.name}">
+    <section class="panel look-${s.look} ${s.theme === 'light' ? 'is-light' : ''}" id="${s.id}" style="--bg:${s.bg};z-index:${i + 1}" aria-label="${s.name}">
       <div class="panel-inner">
         <div class="stage">
           <span class="counter">${pad(i + 1)} / ${pad(N)}</span>
@@ -210,48 +214,11 @@ addEventListener('resize', () => {
   if (!flow) lenis.scrollTo(s * vh, { immediate: true, force: true })
 })
 
-/* ───────────── Portada: el título alterna entre las dos direcciones ───────────── */
-
-const hero = document.querySelector<HTMLElement>('.hero')!
-const heroNow = hero.querySelector<HTMLElement>('.hero-now')!
-const heroNames = ['DIRECCIÓN 01 · CUADERNO DE ANÁLISIS', 'DIRECCIÓN 02 · CUADERNO CORREGIDO']
-let heroDir = 1
-function showHero(d: number) {
-  heroDir = d
-  hero.dataset.dir = String(d)
-  heroNow.textContent = heroNames[d - 1]
-  if (reduced) return
-  const v = hero.querySelector(`.hero-v${d}`)!
-  gsap.fromTo(v, { opacity: 0, y: 30 * unit(), filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease })
-  gsap.fromTo(v.querySelectorAll('.mark path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, delay: 0.5, ease: 'power2.inOut' })
-}
-hero.dataset.dir = '1'
-setInterval(() => {
-  if (active === 0 && !document.hidden) showHero(heroDir === 1 ? 2 : 1)
-}, 3800)
-
-/* ───────────── Perfil: cambiar de dirección ───────────── */
-
-const perfil = document.querySelector<HTMLElement>('.perfil')!
-perfil.querySelectorAll<HTMLButtonElement>('.toggle button').forEach((b) =>
-  b.addEventListener('click', () => {
-    const d = b.dataset.dir!
-    if (perfil.dataset.dir === d) return
-    perfil.dataset.dir = d
-    perfil.querySelectorAll<HTMLButtonElement>('.toggle button').forEach((x) => x.setAttribute('aria-selected', String(x === b)))
-    if (reduced) return
-    const tiles = perfil.querySelectorAll(`.ig-grid--${d} .tile`)
-    gsap.fromTo(tiles, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6, ease, stagger: 0.05 })
-    gsap.fromTo(perfil.querySelectorAll(`.perfil-text--${d} > *`), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease, stagger: 0.08 })
-    gsap.fromTo(perfil.querySelectorAll(`.ig-grid--${d} .mark path`), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, delay: 0.4 })
-  }),
-)
-
 /* ───────────── Elegir ───────────── */
 
 const picked = document.querySelector<HTMLElement>('.picked')!
 const choose = document.querySelector<HTMLElement>('.choose')!
-const pickNames = ['Dirección 01 · Cuaderno de análisis', 'Dirección 02 · Cuaderno corregido']
+const pickNames = ['Ruta A · Autoridad editorial', 'Ruta B · De frente y de cerca']
 choose.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b) =>
   b.addEventListener('click', () => {
     const n = Number(b.dataset.pick)
