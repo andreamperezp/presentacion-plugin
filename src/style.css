@@ -289,45 +289,44 @@ u {
 }
 .hero-figure {
   position: relative;
-  height: 860u;
+  height: 880u;
   align-self: end;
+  margin-bottom: -96u;
 }
 .hero-block {
   position: absolute;
-  left: 8%;
-  right: 0;
-  top: 18%;
+  left: 4%;
+  right: calc(var(--pad) * -1);
+  top: 22%;
   bottom: 0;
   background: var(--profundo);
 }
 .hero-cut {
   position: absolute;
-  right: 4%;
+  left: 50%;
   bottom: 0;
-  height: 96%;
+  transform: translateX(-50%);
+  height: 100%;
   width: auto;
   max-width: none;
 }
-.hero-figure figcaption {
-  position: absolute;
-  left: 0;
-  bottom: 48u;
-  width: 52%;
+.a-quote {
+  margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 12u;
-  background: var(--tinta);
-  padding: 26u 28u;
+  gap: 10u;
+  padding-left: 24u;
   border-left: 4u solid var(--resaltador);
+  max-width: 820u;
 }
-.hero-figure em {
-  font: italic 400 26u/1.35 var(--serif);
+.a-quote em {
+  font: italic 400 30u/1.35 var(--serif);
 }
-.hero-figure figcaption span {
+.a-quote span {
   font: 500 18u/1 var(--mono);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.7;
+  opacity: 0.6;
 }
 .scroll-cue {
   position: absolute;
@@ -2172,18 +2171,18 @@ html.web .hero {
   gap: 36px;
 }
 html.web .hero-figure {
-  height: min(110vw, 560px);
+  height: min(100vw, 520px);
+  margin-bottom: -64px;
 }
-html.web .hero-figure figcaption {
-  width: 62%;
-  bottom: 16px;
-  padding: 14px 16px;
+html.web .a-quote {
+  padding-left: 14px;
+  border-left-width: 3px;
   gap: 8px;
 }
-html.web .hero-figure em {
-  font-size: clamp(14px, 3.4vw, 18px);
+html.web .a-quote em {
+  font-size: clamp(17px, 4.2vw, 21px);
 }
-html.web .hero-figure figcaption span {
+html.web .a-quote span {
   font-size: 11px;
 }
 html.web .pillars li {

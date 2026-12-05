@@ -86,12 +86,12 @@ export const slideDefs: SlideDef[] = [
           ${label('PRIMERA PRESENTACIÓN · RUTA A · AUTORIDAD EDITORIAL')}
           <h1 class="a-hero-title" data-a>ORDENAR<br /><span class="c-wrap">LA CASA${circle()}</span></h1>
           <p class="lead" data-a>La identidad funciona como el cuaderno corregido de una empresaria: una <b>estructura firme</b> que ordena y <b>tu mano</b>, que marca, tacha y corrige. El orden te da autoridad; la corrección es tu criterio.</p>
+          <blockquote class="a-quote" data-a><em>«No todos los negocios necesitan más publicidad. Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.»</em><span>Gaby · 2 dic 2026</span></blockquote>
           <p class="why why--dark" data-a><b>Por qué la pensamos para ti:</b> tu forma de enseñar es corregir. «No necesitas más clientes, necesitas que vuelvan los que tienes.» Esta ruta convierte ese gesto en tu firma visual.</p>
         </div>
         <figure class="hero-figure" data-a>
           <div class="hero-block"></div>
           ${img('gaby-telefono-recorte', 'hero-cut')}
-          <figcaption><em>«No todos los negocios necesitan más publicidad. Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.»</em><span>Gaby · 2 dic 2026</span></figcaption>
         </figure>
       </div>`,
   },
