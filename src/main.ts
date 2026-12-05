@@ -53,6 +53,7 @@ app.innerHTML = `
   <div class="progress"></div>
   <div class="cursor is-hidden"></div>
   <nav class="nav" aria-label="Navegación">
+    <button class="nav-btn nav-home" type="button" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button>
     <button class="nav-btn nav-prev" type="button" aria-label="Sección anterior">${ARROW}</button>
     <button class="nav-btn nav-next" type="button" aria-label="Sección siguiente">${ARROW}</button>
   </nav>
@@ -78,6 +79,7 @@ const dims = panels.map((p) => p.querySelector<HTMLElement>('.panel-dim')!)
 const progressBar = document.querySelector<HTMLElement>('.progress')!
 const navPrev = document.querySelector<HTMLButtonElement>('.nav-prev')!
 const navNext = document.querySelector<HTMLButtonElement>('.nav-next')!
+const navHome = document.querySelector<HTMLButtonElement>('.nav-home')!
 
 /* ───────────── Animaciones de entrada ───────────── */
 
@@ -128,6 +130,7 @@ function setActive(a: number) {
   active = a
   history.replaceState(null, '', `#${a + 1}`)
   navPrev.disabled = a === 0
+  navHome.hidden = a === 0
   navNext.hidden = a === N - 1
 }
 
@@ -266,6 +269,7 @@ addEventListener('keydown', onKey)
 
 navPrev.addEventListener('click', () => go(active - 1))
 navNext.addEventListener('click', () => go(active + 1))
+navHome.addEventListener('click', () => go(0))
 document.querySelector('.to-top')?.addEventListener('click', () => go(0))
 document.querySelectorAll<HTMLAnchorElement>('[data-go]').forEach((a) =>
   a.addEventListener('click', (e) => {

@@ -2299,6 +2299,9 @@ u {
 .nav-btn[hidden] {
   display: none;
 }
+.nav-home {
+  margin-bottom: 6px;
+}
 .nav-next svg {
   transform: rotate(180deg);
 }
