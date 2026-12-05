@@ -1703,6 +1703,58 @@ u {
   mix-blend-mode: difference;
 }
 
+
+/* Diapositiva previa a la Ruta B */
+#antes-de-b .stage {
+  justify-content: center;
+}
+.interlude {
+  display: grid;
+  grid-template-columns: 640u 1fr;
+  gap: 100u;
+  align-items: center;
+}
+.interlude-letter {
+  font: italic 400 900u/0.8 var(--n-serif);
+  color: var(--beet);
+  text-align: center;
+}
+.interlude-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 36u;
+}
+.interlude-copy .n-title i {
+  color: var(--beet);
+}
+.interlude-steps {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--n-line);
+}
+.interlude-steps span {
+  display: flex;
+  justify-content: space-between;
+  padding: 22u 0;
+  border-bottom: 1px solid var(--n-line);
+  font: 400 34u/1 var(--n-serif);
+}
+.interlude-steps i {
+  font: 600 18u/1 var(--n-sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-style: normal;
+  color: var(--n-muted);
+  align-self: center;
+}
+.interlude-steps .is-done {
+  color: var(--n-muted);
+  text-decoration: line-through 1px;
+}
+.interlude-steps .is-next i {
+  color: var(--beet);
+}
+
 /* ───────────── Ruta A: títulos ───────────── */
 
 .a-hero-title {
@@ -2797,6 +2849,22 @@ html.web .split-note {
   text-align: center;
   font-size: 22px;
   padding: 24px var(--g);
+}
+
+html.web .interlude {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+html.web .interlude-letter {
+  font-size: clamp(180px, 50vw, 360px);
+  text-align: left;
+}
+html.web .interlude-steps span {
+  font-size: 20px;
+  padding: 14px 0;
+}
+html.web .interlude-steps i {
+  font-size: 10px;
 }
 
 @media (min-width: 700px) {

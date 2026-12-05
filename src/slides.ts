@@ -194,6 +194,26 @@ export const slideDefs: SlideDef[] = [
 
   /* ───────────── Ruta B · De frente y de cerca ───────────── */
   {
+    id: 'antes-de-b',
+    name: 'Ahora, la propuesta B',
+    look: 'neutral',
+    theme: 'light',
+    bg: '#E7E4DE',
+    stage: `
+      <div class="interlude">
+        <span class="interlude-letter" data-a>B</span>
+        <div class="interlude-copy">
+          ${label('SEGUNDA PROPUESTA · RUTA B')}
+          <h2 class="n-title n-title--m" data-a>Ya viste la A. <i>Ahora, otra forma de contarte.</i></h2>
+          <p class="n-lead" data-a>En la Ruta A tu criterio era el protagonista. En la B, la protagonista eres tú: tu cara, tus palabras y tu equipo, de frente y de cerca. Mismo objetivo, otra distancia.</p>
+          <div class="interlude-steps" data-a>
+            <span class="is-done">A · Autoridad editorial <i>vista</i></span>
+            <span class="is-next">B · De frente y de cerca <i>a continuación</i></span>
+          </div>
+        </div>
+      </div>`,
+  },
+  {
     id: 'ruta-b',
     name: 'Ruta B · De frente y de cerca',
     look: 'rb',
