@@ -1,21 +1,15 @@
 import '@fontsource-variable/archivo/wdth.css'
-import '@fontsource/jetbrains-mono/400.css'
-import '@fontsource/jetbrains-mono/600.css'
+import '@fontsource/anton/400.css'
+import '@fontsource/newsreader/500.css'
+import '@fontsource/newsreader/600.css'
+import '@fontsource/newsreader/400-italic.css'
+import '@fontsource/ibm-plex-mono/500.css'
+import '@fontsource/herr-von-muellerhoff/400.css'
 import './style.css'
 
 import gsap from 'gsap'
 import Lenis from 'lenis'
-import { logos, media, slides, wall } from './content'
-import { slideDefs, type SceneKind } from './slides'
-import { SceneManager, type SceneFactory } from './three/SceneManager'
-import { moon } from './three/moon'
-import { cards, cardsDark, type CardsModule } from './three/cards'
-import { galaxy } from './three/galaxy'
-import { slabs } from './three/slabs'
-import { initPhones, pausePhones, syncVideos } from './ui/MediaSlot'
-import { Timer } from './ui/Timer'
-import { PresenterView } from './ui/PresenterView'
-import { VideoLightbox } from './ui/VideoLightbox'
+import { slideDefs } from './slides'
 
 const N = slideDefs.length
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -45,26 +39,25 @@ function bezier(x1: number, y1: number, x2: number, y2: number) {
   }
 }
 const ease = bezier(0.16, 0.84, 0.24, 1)
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'
 
 /* ───────────── DOM ───────────── */
 
 const app = document.getElementById('app')!
 app.innerHTML = `
-  <div class="loader"><img src="${logos.plugin}" alt="" /><i class="loader-bar"></i></div>
+  <div class="loader"><span class="loader-mark"><b>Gaby</b> SIN FRONTERAS</span><i class="loader-bar"></i></div>
   <div class="progress"></div>
-  <div class="cursor is-hidden"><i class="cursor-play"></i></div>
+  <div class="cursor is-hidden"></div>
   <nav class="nav" aria-label="Navegación">
-    <button class="nav-btn nav-prev" type="button" aria-label="Sección anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
-    <button class="nav-btn nav-next" type="button" aria-label="Sección siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    <button class="nav-btn nav-prev" type="button" aria-label="Sección anterior">${ARROW}</button>
+    <button class="nav-btn nav-next" type="button" aria-label="Sección siguiente">${ARROW}</button>
   </nav>
   <div class="scroller" style="height:${N * 100}vh"></div>
   ${slideDefs
     .map(
       (s, i) => `
-    <section class="panel ${s.theme === 'light' ? 'is-light' : ''}" id="${s.id}" style="--bg:${s.bg};z-index:${i + 1}" aria-label="${pad(i + 1)} · ${slides[i].name}">
+    <section class="panel ${s.theme === 'light' ? 'is-light' : ''}" id="${s.id}" style="--bg:${s.bg};z-index:${i + 1}" aria-label="${s.name}">
       <div class="panel-inner">
-        ${s.bleed ? `<div class="bleed">${s.bleed}</div>` : ''}
-        ${s.scene ? `<div class="scene-layer" data-scene="${s.scene}"></div>` : ''}
         <div class="stage">
           <span class="counter">${pad(i + 1)} / ${pad(N)}</span>
           ${s.stage}
@@ -75,65 +68,39 @@ app.innerHTML = `
     )
     .join('')}`
 
-// Las capas de sombra van por encima de la escena 3D.
-document.querySelectorAll<HTMLElement>('.panel').forEach((p) => {
-  const shade = p.querySelector('.bleed .shade')
-  const layer = p.querySelector('.scene-layer')
-  if (shade && layer) layer.after(shade)
-})
-
 const panels = [...document.querySelectorAll<HTMLElement>('.panel')]
 const inners = panels.map((p) => p.querySelector<HTMLElement>('.panel-inner')!)
 const dims = panels.map((p) => p.querySelector<HTMLElement>('.panel-dim')!)
 const progressBar = document.querySelector<HTMLElement>('.progress')!
 const navPrev = document.querySelector<HTMLButtonElement>('.nav-prev')!
 const navNext = document.querySelector<HTMLButtonElement>('.nav-next')!
-const titles = panels.map((p) =>
-  [...p.querySelectorAll('.title .line')].map((l) => l.textContent).join(' ').replace(/\s+/g, ' ').trim(),
-)
-
-/* ───────────── Escenas 3D ───────────── */
-
-const factories: Record<SceneKind, SceneFactory> = {
-  moon,
-  'cards-dark': cards({ ...cardsDark, video: media['live-video'] || undefined, atlas: wall }),
-  galaxy,
-  slabs,
-}
-const scenes = new SceneManager()
-let liveWall: CardsModule | null = null
-panels.forEach((p, i) => {
-  const layer = p.querySelector<HTMLElement>('.scene-layer')
-  if (!layer) return
-  const mod = scenes.add(i, layer, factories[layer.dataset.scene as SceneKind])
-  if (p.id === 's05') liveWall = mod as CardsModule
-})
 
 /* ───────────── Animaciones de entrada ───────────── */
 
 const animEls = panels.map((p) => [...p.querySelectorAll<HTMLElement>('[data-a]')])
+// Trazos a mano: se dibujan después del contenido de su sección.
+const markPaths = panels.map((p) => [...p.querySelectorAll<SVGPathElement>('.mark path')])
 const played = panels.map(() => false)
 
 function hideEntry(i: number) {
   played[i] = false
   if (reduced) return
-  gsap.killTweensOf(animEls[i])
+  gsap.killTweensOf([...animEls[i], ...markPaths[i]])
   gsap.set(animEls[i], { opacity: 0, y: 40 * unit(), filter: 'blur(10px)' })
-  if (panels[i].id === 's12') {
-    gsap.set(panels[i].querySelector('.steps-line i'), { scaleX: 0 })
-    gsap.set(panels[i].querySelectorAll('.step'), { opacity: 0, y: 30 * unit() })
-  }
+  gsap.set(markPaths[i], { strokeDashoffset: 1 })
 }
 
 function playEntry(i: number) {
   played[i] = true
   if (reduced) return
   gsap.to(animEls[i], { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1, ease, stagger: 0.09, overwrite: true })
-  if (panels[i].id === 's12') {
-    const delay = animEls[i].length * 0.09 + 0.1
-    gsap.to(panels[i].querySelector('.steps-line i'), { scaleX: 1, duration: 1.6, ease: 'power2.inOut', delay })
-    gsap.to(panels[i].querySelectorAll('.step'), { opacity: 1, y: 0, duration: 0.9, ease, stagger: 0.3, delay })
-  }
+  gsap.to(markPaths[i], {
+    strokeDashoffset: 0,
+    duration: 0.9,
+    ease: 'power2.inOut',
+    stagger: 0.25,
+    delay: Math.min(1.4, 0.5 + animEls[i].length * 0.09),
+  })
 }
 panels.forEach((_, i) => hideEntry(i))
 
@@ -158,28 +125,20 @@ function setActive(a: number) {
   history.replaceState(null, '', `#${a + 1}`)
   navPrev.disabled = a === 0
   navNext.hidden = a === N - 1
-  presenter.update(a)
 }
 
 function setVisible(i: number, show: boolean) {
   if (show === visible[i]) return
   visible[i] = show
   if (!flow) panels[i].style.visibility = show ? 'visible' : 'hidden'
-  syncVideos(panels[i], show)
-  if (!show) pausePhones(panels[i])
 }
-
-/** Posición de cada sección para las escenas 3D (null = fuera de pantalla). */
-const sceneProgress: (number | null)[] = panels.map(() => null)
 
 // Modo web (móvil / tablet): scroll normal; las entradas se disparan al aparecer cada sección.
 function flowLayout() {
   let a = 0
   for (let i = 0; i < N; i++) {
     const r = panels[i].getBoundingClientRect()
-    const show = r.bottom > 0 && r.top < vh
-    setVisible(i, show)
-    sceneProgress[i] = show ? Math.max(-1, Math.min(1, -r.top / vh)) : null
+    setVisible(i, r.bottom > 0 && r.top < vh)
     if (r.top <= vh * 0.45) a = i
     if (ready) {
       if (!played[i] && r.top < vh * 0.82) playEntry(i)
@@ -197,7 +156,6 @@ function layout(s: number) {
     const p = s - i
     const show = p > -1 && (p < 1 || i === N - 1)
     setVisible(i, show)
-    sceneProgress[i] = p > -1 && p < 1 ? p : null
     if (!show) continue
     if (p < 0) {
       // Entrando desde abajo: el contenido va algo más lento que la sección.
@@ -221,7 +179,6 @@ function layout(s: number) {
     }
   }
   progressBar.style.transform = `scaleX(${N > 1 ? s / (N - 1) : 1})`
-
   setActive(Math.max(0, Math.min(N - 1, Math.round(s))))
 }
 
@@ -240,11 +197,10 @@ lenis.on('scroll', () => {
 })
 
 gsap.ticker.lagSmoothing(0)
-gsap.ticker.add((time, deltaMs) => {
+gsap.ticker.add((time) => {
   lenis.raf(time * 1000)
   if (flow) flowLayout()
   else layout(lenis.scroll / vh)
-  scenes.tick(Math.min(deltaMs / 1000, 0.05), (i) => sceneProgress[i])
 })
 
 addEventListener('resize', () => {
@@ -254,48 +210,62 @@ addEventListener('resize', () => {
   if (!flow) lenis.scrollTo(s * vh, { immediate: true, force: true })
 })
 
+/* ───────────── Portada: el título alterna entre las dos direcciones ───────────── */
+
+const hero = document.querySelector<HTMLElement>('.hero')!
+const heroNow = hero.querySelector<HTMLElement>('.hero-now')!
+const heroNames = ['DIRECCIÓN 01 · CUADERNO DE ANÁLISIS', 'DIRECCIÓN 02 · CUADERNO CORREGIDO']
+let heroDir = 1
+function showHero(d: number) {
+  heroDir = d
+  hero.dataset.dir = String(d)
+  heroNow.textContent = heroNames[d - 1]
+  if (reduced) return
+  const v = hero.querySelector(`.hero-v${d}`)!
+  gsap.fromTo(v, { opacity: 0, y: 30 * unit(), filter: 'blur(8px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease })
+  gsap.fromTo(v.querySelectorAll('.mark path'), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.9, delay: 0.5, ease: 'power2.inOut' })
+}
+hero.dataset.dir = '1'
+setInterval(() => {
+  if (active === 0 && !document.hidden) showHero(heroDir === 1 ? 2 : 1)
+}, 3800)
+
+/* ───────────── Perfil: cambiar de dirección ───────────── */
+
+const perfil = document.querySelector<HTMLElement>('.perfil')!
+perfil.querySelectorAll<HTMLButtonElement>('.toggle button').forEach((b) =>
+  b.addEventListener('click', () => {
+    const d = b.dataset.dir!
+    if (perfil.dataset.dir === d) return
+    perfil.dataset.dir = d
+    perfil.querySelectorAll<HTMLButtonElement>('.toggle button').forEach((x) => x.setAttribute('aria-selected', String(x === b)))
+    if (reduced) return
+    const tiles = perfil.querySelectorAll(`.ig-grid--${d} .tile`)
+    gsap.fromTo(tiles, { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.6, ease, stagger: 0.05 })
+    gsap.fromTo(perfil.querySelectorAll(`.perfil-text--${d} > *`), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7, ease, stagger: 0.08 })
+    gsap.fromTo(perfil.querySelectorAll(`.ig-grid--${d} .mark path`), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: 0.8, delay: 0.4 })
+  }),
+)
+
+/* ───────────── Elegir ───────────── */
+
+const picked = document.querySelector<HTMLElement>('.picked')!
+const choose = document.querySelector<HTMLElement>('.choose')!
+const pickNames = ['Dirección 01 · Cuaderno de análisis', 'Dirección 02 · Cuaderno corregido']
+choose.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b) =>
+  b.addEventListener('click', () => {
+    const n = Number(b.dataset.pick)
+    choose.dataset.pick = String(n)
+    choose.querySelectorAll('.choice-btn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
+    picked.innerHTML = `Elegiste la <b>${pickNames[n - 1]}</b>. Avísanos y empezamos a producir con ella.`
+  }),
+)
+
 /* ───────────── Navegación ───────────── */
 
-const timer = new Timer(document.getElementById('s13')!)
-initPhones()
-
-// 05: clic en cualquier parte (o V / Enter) abre el anuncio real desde su tarjeta del muro.
-const liveVideo = media['live-video']
-  ? new VideoLightbox(media['live-video'], {
-      onOpen: () => {
-        lenis.stop()
-        document.body.classList.add('lb-open')
-      },
-      onClose: () => {
-        lenis.start()
-        document.body.classList.remove('lb-open')
-      },
-    })
-  : null
-const openLiveVideo = () => liveVideo?.open(() => liveWall?.heroRect() ?? null)
-const onLiveSlide = () => panels[active]?.id === 's05' && !!liveVideo
-const presenter = new PresenterView(titles, (e) => onKey(e))
-
 function onKey(e: KeyboardEvent) {
-  if (liveVideo?.isOpen) {
-    if (e.key === 'Escape' || e.key === 'Backspace' || e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === 'PageUp') {
-      e.preventDefault()
-      liveVideo.close()
-    } else if (e.key === ' ' || e.key === 'k') {
-      e.preventDefault()
-      liveVideo.togglePlay()
-    }
-    return
-  }
-  const t = e.target as HTMLElement | null
-  if (t?.isContentEditable) {
-    if (e.key === 'Escape' || e.key === 'Enter') {
-      e.preventDefault()
-      t.blur()
-    }
-    return
-  }
   if (e.metaKey || e.ctrlKey || e.altKey) return
+  if ((e.target as HTMLElement)?.closest('button, a') && (e.key === ' ' || e.key === 'Enter')) return
   switch (e.key) {
     case 'ArrowRight':
     case 'ArrowDown':
@@ -307,7 +277,6 @@ function onKey(e: KeyboardEvent) {
     case 'ArrowLeft':
     case 'ArrowUp':
     case 'PageUp':
-    case 'Backspace':
       e.preventDefault()
       go(active - 1)
       break
@@ -324,26 +293,6 @@ function onKey(e: KeyboardEvent) {
       if (document.fullscreenElement) document.exitFullscreen()
       else document.documentElement.requestFullscreen?.()
       break
-    case 'v':
-    case 'V':
-    case 'Enter':
-      if (onLiveSlide()) {
-        e.preventDefault()
-        openLiveVideo()
-      }
-      break
-    case 'n':
-    case 'N':
-      presenter.open(active)
-      break
-    case 't':
-    case 'T':
-      if (panels[active].id === 's13') timer.toggle()
-      break
-    case 'r':
-    case 'R':
-      if (panels[active].id === 's13') timer.reset()
-      break
   }
 }
 addEventListener('keydown', onKey)
@@ -351,20 +300,12 @@ addEventListener('keydown', onKey)
 navPrev.addEventListener('click', () => go(active - 1))
 navNext.addEventListener('click', () => go(active + 1))
 document.querySelector('.to-top')?.addEventListener('click', () => go(0))
-
-// Clic / tap avanza, salvo sobre elementos interactivos o al seleccionar texto.
-let downAt = { x: 0, y: 0 }
-addEventListener('pointerdown', (e) => (downAt = { x: e.clientX, y: e.clientY }))
-addEventListener('click', (e) => {
-  const t = e.target as HTMLElement
-  if (t.closest('[contenteditable], a, button, video[controls], .phone')) return
-  if (Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) return
-  if (String(getSelection() ?? '').length) return
-  if (liveVideo?.isOpen) return
-  if (onLiveSlide() && t.closest('#s05')) return openLiveVideo()
-  // En la versión web (móvil / tablet) un toque no cambia de sección: se navega con scroll.
-  if (!flow) go(active + 1)
-})
+document.querySelectorAll<HTMLAnchorElement>('[data-go]').forEach((a) =>
+  a.addEventListener('click', (e) => {
+    e.preventDefault()
+    go(Number(a.dataset.go))
+  }),
+)
 
 addEventListener('hashchange', () => {
   const n = parseInt(location.hash.slice(1), 10)
@@ -380,10 +321,7 @@ addEventListener('pointermove', (e) => {
   cur.tx = e.clientX
   cur.ty = e.clientY
   cursor.classList.remove('is-hidden')
-  const over = e.target as HTMLElement
-  const play = onLiveSlide() && !liveVideo?.isOpen && !!over.closest('#s05')
-  cursor.classList.toggle('is-play', play)
-  cursor.classList.toggle('is-big', play || !!over.closest('.motive, .brief-card, .flow-box, .media-slot, .phone'))
+  cursor.classList.toggle('is-big', !!(e.target as HTMLElement).closest('a, button, .piece'))
   document.body.classList.remove('is-idle')
   clearTimeout(idleTimer)
   idleTimer = window.setTimeout(() => document.body.classList.add('is-idle'), 2500)
@@ -399,7 +337,6 @@ gsap.ticker.add(() => {
 const initial = Math.max(0, Math.min(N - 1, (parseInt(location.hash.slice(1), 10) || 1) - 1))
 const jumpToInitial = () => lenis.scrollTo(flow ? panels[initial] : initial * vh, { immediate: true, force: true })
 jumpToInitial()
-// En la versión web la altura de cada sección depende de las fuentes: se recoloca al cargarlas.
 if (flow && initial > 0) document.fonts.ready.then(jumpToInitial)
 
 addEventListener('beforeprint', () => panels.forEach((_, i) => playEntry(i)))
@@ -407,14 +344,14 @@ addEventListener('beforeprint', () => panels.forEach((_, i) => playEntry(i)))
 async function boot() {
   const loader = document.querySelector<HTMLElement>('.loader')!
   const bar = loader.querySelector('.loader-bar')!
-  const logo = loader.querySelector('img')!
+  const mark = loader.querySelector('.loader-mark')!
   if (reduced) {
     await document.fonts.ready
     loader.remove()
     ready = true
     return
   }
-  gsap.to(logo, { opacity: 1, duration: 0.6, ease })
+  gsap.to(mark, { opacity: 1, duration: 0.6, ease })
   await Promise.all([document.fonts.ready, gsap.to(bar, { scaleX: 1, duration: 1.1, ease: 'power2.inOut' })])
   await gsap.to(loader, { yPercent: -100, duration: 1, ease: 'expo.inOut', delay: 0.1 })
   loader.remove()
