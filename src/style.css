@@ -1765,6 +1765,51 @@ u {
   color: var(--n-muted);
 }
 
+
+/* Portada de la Ruta A: sus publicaciones en abanico */
+.a-fan {
+  position: relative;
+  height: 860u;
+}
+.a-fan-item {
+  position: absolute;
+  width: 44%;
+}
+.a-fan-item .piece-box {
+  transition: transform 0.7s var(--ease);
+}
+.a-fan-item .piece {
+  box-shadow: 0 40u 90u rgb(0 0 0 / 0.5), 0 0 0 1px rgb(250 250 250 / 0.12);
+}
+.a-fan-item--1 {
+  left: 0;
+  top: 22%;
+}
+.a-fan-item--1 .piece-box {
+  transform: rotate(-7deg);
+}
+.a-fan-item--2 {
+  left: 27%;
+  top: 4%;
+  z-index: 2;
+}
+.a-fan-item--2 .piece-box {
+  transform: rotate(2deg);
+}
+.a-fan-item--3 {
+  left: 54%;
+  top: 24%;
+}
+.a-fan-item--3 .piece-box {
+  transform: rotate(8deg);
+}
+.a-fan-item:hover {
+  z-index: 3;
+}
+.a-fan-item:hover .piece-box {
+  transform: rotate(0deg) translateY(-24u) scale(1.04);
+}
+
 /* ───────────── Ruta A: títulos ───────────── */
 
 .a-hero-title {
@@ -2841,6 +2886,13 @@ html.web .interlude-steps span {
 }
 html.web .interlude-steps i {
   font-size: 10px;
+}
+
+html.web .a-fan {
+  height: min(80vw, 480px);
+}
+html.web .a-fan-item {
+  width: 42%;
 }
 
 @media (min-width: 700px) {

@@ -105,10 +105,11 @@ export const slideDefs: SlideDef[] = [
           <blockquote class="a-quote" data-a><em>«No todos los negocios necesitan más publicidad. Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.»</em><span>Gaby · 2 dic 2026</span></blockquote>
           <p class="why why--dark" data-a><b>Por qué la pensamos para ti:</b> tu forma de enseñar es corregir. «No necesitas más clientes, necesitas que vuelvan los que tienes.» Esta ruta convierte ese gesto en tu firma visual.</p>
         </div>
-        <figure class="hero-figure" data-a>
-          <div class="hero-block"></div>
-          ${img('gaby-telefono-recorte', 'hero-cut')}
-        </figure>
+        <div class="a-fan">
+          <div class="a-fan-item a-fan-item--1" data-a>${P.aError}</div>
+          <div class="a-fan-item a-fan-item--2" data-a>${P.aNota}</div>
+          <div class="a-fan-item a-fan-item--3" data-a>${P.aCriterio}</div>
+        </div>
       </div>`,
   },
   {
