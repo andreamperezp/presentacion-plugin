@@ -58,7 +58,7 @@ export const slideDefs: SlideDef[] = [
           ${img('gaby-telefono-recorte', 'split-cut')}
           <span class="split-go">Ver la ruta A →</span>
         </a>
-        <a class="split-half split-b" href="#8" data-go="7" data-a>
+        <a class="split-half split-b" href="#9" data-go="8" data-a>
           <span class="split-label">PRESENTACIÓN 2 · RUTA B</span>
           <span class="split-b-title"><b>De frente</b><i>y de cerca.</i></span>
           <span class="split-sub">Tú al frente, en dos registros: la empresaria y la persona.</span>
@@ -70,6 +70,26 @@ export const slideDefs: SlideDef[] = [
   },
 
   /* ───────────── Ruta A · Autoridad editorial ───────────── */
+  {
+    id: 'antes-de-a',
+    name: 'Primero, la propuesta A',
+    look: 'neutral',
+    theme: 'light',
+    bg: NEUTRO,
+    stage: `
+      <div class="interlude interlude--a">
+        <span class="interlude-letter" data-a>A</span>
+        <div class="interlude-copy">
+          ${label('PRIMERA PROPUESTA · RUTA A')}
+          <h2 class="n-title n-title--m" data-a>Empezamos por la A. <i>Tu criterio, al frente.</i></h2>
+          <p class="n-lead" data-a>En esta ruta la protagonista es tu forma de pensar: una estructura firme que ordena y tu mano, que marca lo importante y corrige lo que no sirve. La idea que la guía salió de tus palabras: ordenar la casa.</p>
+          <div class="interlude-steps" data-a>
+            <span class="is-next">A · Autoridad editorial <i>a continuación</i></span>
+            <span class="is-later">B · De frente y de cerca <i>después</i></span>
+          </div>
+        </div>
+      </div>`,
+  },
   {
     id: 'ruta-a',
     name: 'Ruta A · Autoridad editorial',
@@ -200,7 +220,7 @@ export const slideDefs: SlideDef[] = [
     theme: 'light',
     bg: '#E7E4DE',
     stage: `
-      <div class="interlude">
+      <div class="interlude interlude--b">
         <span class="interlude-letter" data-a>B</span>
         <div class="interlude-copy">
           ${label('SEGUNDA PROPUESTA · RUTA B')}

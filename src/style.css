@@ -1705,7 +1705,8 @@ u {
 
 
 /* Diapositiva previa a la Ruta B */
-#antes-de-b .stage {
+#antes-de-b .stage,
+#antes-de-a .stage {
   justify-content: center;
 }
 .interlude {
@@ -1714,9 +1715,15 @@ u {
   gap: 100u;
   align-items: center;
 }
+.interlude--a {
+  --ic: var(--tinta);
+}
+.interlude--b {
+  --ic: var(--beet);
+}
 .interlude-letter {
   font: italic 400 900u/0.8 var(--n-serif);
-  color: var(--beet);
+  color: var(--ic);
   text-align: center;
 }
 .interlude-copy {
@@ -1725,7 +1732,7 @@ u {
   gap: 36u;
 }
 .interlude-copy .n-title i {
-  color: var(--beet);
+  color: var(--ic);
 }
 .interlude-steps {
   display: flex;
@@ -1752,7 +1759,10 @@ u {
   text-decoration: line-through 1px;
 }
 .interlude-steps .is-next i {
-  color: var(--beet);
+  color: var(--ic);
+}
+.interlude-steps .is-later {
+  color: var(--n-muted);
 }
 
 /* ───────────── Ruta A: títulos ───────────── */

@@ -23,11 +23,12 @@ Introducción y cierre con una voz neutral (Instrument Serif + Manrope, fondo pi
 
 1. Hola, Gaby: cómo llegamos a las propuestas (perfil, voz, imagen, historia).
 2. Qué vas a ver: las dos presentaciones, con enlace a cada una.
-3–7. Ruta A · Autoridad editorial («Ordenar la casa»): portada, estructura y mano, sistema, publicaciones y perfil.
-8. Antes de la B: anticipa que empieza la segunda propuesta.
-9–13. Ruta B · De frente y de cerca: portada, dos registros, sistema, publicaciones y perfil.
-14. Lado a lado: el mismo mensaje en cada ruta y tabla comparativa.
-15. Ahora eliges tú: botones para elegir y lo que falta para cerrar.
+3. Antes de la A: anticipa que empieza la primera propuesta.
+4–8. Ruta A · Autoridad editorial («Ordenar la casa»): portada, estructura y mano, sistema, publicaciones y perfil.
+9. Antes de la B: anticipa que empieza la segunda propuesta.
+10–14. Ruta B · De frente y de cerca: portada, dos registros, sistema, publicaciones y perfil.
+15. Lado a lado: el mismo mensaje en cada ruta y tabla comparativa.
+16. Ahora eliges tú: botones para elegir y lo que falta para cerrar.
 
 ## Dónde cambiar cosas
 
