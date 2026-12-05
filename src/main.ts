@@ -49,7 +49,7 @@ const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 1
 
 const app = document.getElementById('app')!
 app.innerHTML = `
-  <div class="loader"><span class="loader-mark"><b>Gaby</b> SIN FRONTERAS</span><i class="loader-bar"></i></div>
+  <div class="loader"><span class="loader-mark"><b>Hola, Gaby.</b><span>Dos propuestas para tu marca</span></span><i class="loader-bar"></i></div>
   <div class="progress"></div>
   <div class="cursor is-hidden"></div>
   <nav class="nav" aria-label="Navegación">
