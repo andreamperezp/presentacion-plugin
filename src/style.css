@@ -413,6 +413,48 @@ u {
   max-width: 760u;
 }
 
+/* ───────────── Carta: lo que vimos ───────────── */
+
+.carta {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36u;
+  margin-top: auto;
+}
+.carta article {
+  display: flex;
+  flex-direction: column;
+  gap: 16u;
+  border-top: 4u solid var(--tinta);
+  padding-top: 22u;
+}
+.carta .ac {
+  opacity: 1;
+}
+.carta h3 {
+  font: 600 38u/1.12 var(--serif);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.carta p {
+  font: 400 var(--t-small) / 1.5 var(--sans);
+  color: var(--grafito);
+}
+.why {
+  font: 400 22u/1.5 var(--sans);
+  color: var(--grafito);
+  border-left: 4u solid var(--resaltador);
+  padding-left: 20u;
+  max-width: 900u;
+}
+.why b {
+  color: var(--tinta);
+}
+#elige .sec-head .lead,
+#dos-caminos .sec-head .lead {
+  max-width: 1100u;
+}
+
 /* ───────────── 02 · Punto de partida ───────────── */
 
 .diag {
@@ -614,14 +656,14 @@ u {
 .dir-copy {
   display: flex;
   flex-direction: column;
-  gap: 28u;
+  gap: 22u;
 }
 .dir-title {
   font-size: var(--t-xl);
   line-height: 0.95;
 }
 .dir-title.d2-font {
-  font-size: calc(var(--t-xl) * 1.1);
+  font-size: var(--t-xl);
 }
 .dir-title .mark-circle {
   stroke-width: 7;
@@ -2001,6 +2043,24 @@ html.web .ts-big {
 html.web .sec-head {
   gap: 14px;
 }
+html.web .carta {
+  grid-template-columns: 1fr;
+  gap: 24px;
+  margin-top: 8px;
+}
+html.web .carta article {
+  border-top-width: 3px;
+  padding-top: 14px;
+  gap: 10px;
+}
+html.web .carta h3 {
+  font-size: clamp(22px, 5.4vw, 30px);
+}
+html.web .why {
+  font-size: var(--t-small);
+  border-left-width: 3px;
+  padding-left: 14px;
+}
 html.web .vs-table th,
 html.web .vs-table td {
   padding: 10px 6px;
@@ -2140,6 +2200,7 @@ html.web .label {
 
 @media (min-width: 700px) {
   html.web .paths,
+  html.web .carta,
   html.web .choose,
   html.web .diag,
   html.web .metodo {

@@ -31,7 +31,7 @@ export const slideDefs: SlideDef[] = [
             <span class="hero-dot"></span>
             <span class="label hero-now">DIRECCIÓN 01 · CUADERNO DE ANÁLISIS</span>
           </div>
-          <p class="lead" data-a>Una misma idea contada de dos maneras. Recórrelas, compáralas y al final eliges la que se parece más a ti.</p>
+          <p class="lead" data-a>Gaby, preparamos dos propuestas para tu marca. Las dos salen del mismo lugar: de tu perfil, de tus palabras y de tu historia. Recórrelas con calma; al final eliges la que más se parece a ti.</p>
         </div>
         <figure class="hero-figure" data-a>
           <div class="hero-block"></div>
@@ -42,7 +42,43 @@ export const slideDefs: SlideDef[] = [
       <div class="scroll-cue" aria-hidden="true"><span></span></div>`,
   },
 
-  // 02 · Punto de partida
+  // 02 · Carta: en qué nos basamos
+  {
+    id: 'lo-que-vimos',
+    name: 'Lo que vimos en ti',
+    theme: 'light',
+    bg: '#F4EFE6',
+    stage: `
+      <header class="sec-head">
+        ${label('ANTES DE EMPEZAR')}
+        <h2 class="title" data-a>Antes de diseñar nada, <span class="u-wrap">te escuchamos${underline()}</span>.</h2>
+        <p class="lead" data-a>No partimos de una plantilla. Partimos de ti: revisamos tu cuenta pieza por pieza, leímos lo que escribes y miramos cómo te muestras. Esto es lo que encontramos.</p>
+      </header>
+      <div class="carta">
+        <article data-a>
+          <span class="label ac">TU PERFIL</span>
+          <h3>521 mil personas ya te siguen.</h3>
+          <p>Tienes audiencia y cuenta verificada. Lo que falta es orden: cada reel usa otra letra y otro color, y tus destacados hablan de restaurantes, no de lo que enseñas.</p>
+        </article>
+        <article data-a>
+          <span class="label ac">TU VOZ</span>
+          <h3>«Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.»</h3>
+          <p>Lo escribiste el 2 de diciembre. Ahí estaba la idea de todo: no prometes resultados, explicas qué ordenar primero.</p>
+        </article>
+        <article data-a>
+          <span class="label ac">TU IMAGEN</span>
+          <h3>Tus lentes y tu mirada a cámara.</h3>
+          <p>Es lo que la gente reconoce de ti. Por eso aparecen en las dos propuestas, y los platos dejan de ser el fondo.</p>
+        </article>
+        <article data-a>
+          <span class="label ac">TU HISTORIA</span>
+          <h3>Empezaste de cero y hablas desde lo vivido.</h3>
+          <p>«He construido negocios, he comenzado desde cero, he tomado buenas decisiones y otras que me dejaron grandes aprendizajes.» Esa honestidad es tu autoridad.</p>
+        </article>
+      </div>`,
+  },
+
+  // 03 · Punto de partida
   {
     id: 'punto-de-partida',
     name: 'Punto de partida',
@@ -51,7 +87,7 @@ export const slideDefs: SlideDef[] = [
     stage: `
       <header class="sec-head">
         ${label('01 · DE DÓNDE PARTIMOS · @GABYSINFRONTERAS')}
-        <h2 class="title" data-a>Lo que se queda, lo que cambia y lo que sale.</h2>
+        <h2 class="title" data-a>De tu perfil, esto se queda, esto cambia y esto sale.</h2>
       </header>
       <div class="diag">
         <article class="diag-col" data-a>
@@ -68,7 +104,7 @@ export const slideDefs: SlideDef[] = [
         </article>
       </div>
       <aside class="brief" data-a>
-        <span class="label ac">LA PREGUNTA DEL BRIEF</span>
+        <span class="label ac">LO QUE TU MARCA TIENE QUE RESPONDER</span>
         <dl>
           <div><dt>¿Quién es?</dt><dd>Una empresaria que empezó de cero y habla desde lo vivido.</dd></div>
           <div><dt>¿Qué resuelve?</dt><dd>Ordenar prioridades antes de invertir más.</dd></div>
@@ -88,10 +124,10 @@ export const slideDefs: SlideDef[] = [
         <div class="idea-copy">
           ${label('02 · CONCEPTO CREATIVO')}
           <h2 class="title" data-a>La identidad funciona como el cuaderno de una empresaria.</h2>
-          <p class="lead" data-a>Una <b>estructura firme</b> que ordena y una <b>sola marca de mano</b> que señala lo que Gaby considera importante. El orden da la autoridad; la marca es su criterio.</p>
+          <p class="lead" data-a>De tu frase salió el concepto: <b>ordenar la casa</b>. Por eso pensamos tu identidad como un cuaderno con una <b>estructura firme</b> que ordena y <b>tu mano</b>, que señala lo importante. El orden te da autoridad; tu marca es tu criterio.</p>
           <ul class="pillars" data-a>
             <li><b>Solidez y experiencia</b><span>Estructura, números, retícula. Todo tiene un lugar, como un negocio ordenado.</span></li>
-            <li><b>Empatía y entendimiento</b><span>Su voz real: la «Nota de Gaby» habla desde lo vivido, no desde arriba.</span></li>
+            <li><b>Empatía y entendimiento</b><span>Tu voz real: la «Nota de Gaby» habla desde lo vivido, no desde arriba.</span></li>
             <li><b>Apoyo</b><span>Recursos que explican: listas, pasos y mapas de prioridad que se pueden guardar.</span></li>
           </ul>
         </div>
@@ -113,17 +149,18 @@ export const slideDefs: SlideDef[] = [
     stage: `
       <header class="sec-head">
         ${label('03 · DOS CAMINOS')}
-        <h2 class="title" data-a>Misma idea. <span class="ac">Dos voces.</span></h2>
+        <h2 class="title" data-a>Te traemos <span class="ac">dos caminos.</span></h2>
+        <p class="lead" data-a>Los dos respetan lo mismo: tu nombre, tus lentes, tu voz y tu idea de ordenar la casa. Lo que cambia es cómo suenan.</p>
       </header>
       <div class="paths">
-        <a class="path path--1" href="#5" data-go="4" data-a>
+        <a class="path path--1" href="#6" data-go="5" data-a>
           <span class="path-n">01</span>
           <span class="path-name d1-font">Cuaderno de análisis</span>
           <span class="path-desc">Serif editorial, papel cálido y un subrayado naranja. Se lee como una columna de opinión: autoridad por argumento, no por adorno.</span>
           <span class="path-sample d1-font">Ordena <u>antes de invertir</u>.</span>
           <span class="label path-go">VER DIRECCIÓN 01 →</span>
         </a>
-        <a class="path path--2" href="#7" data-go="6" data-a>
+        <a class="path path--2" href="#8" data-go="7" data-a>
           <span class="path-n">02</span>
           <span class="path-name d2-font">CUADERNO CORREGIDO</span>
           <span class="path-desc">Letra gigante, fotos en blanco y negro y la mano de Gaby que marca, tacha y corrige. Se reconoce de lejos, como un póster.</span>
@@ -144,7 +181,8 @@ export const slideDefs: SlideDef[] = [
         <div class="dir-copy">
           ${label('DIRECCIÓN 01', 'ac-d1')}
           <h2 class="dir-title d1-font" data-a>Cuaderno <u>de análisis</u>.</h2>
-          <p class="lead" data-a>Un sistema editorial que convierte lo que Gaby vivió construyendo negocios en criterio que un empresario puede leer, entender y aplicar.</p>
+          <p class="lead" data-a>Un sistema editorial que convierte lo que viviste construyendo negocios en criterio que un empresario puede leer, entender y aplicar.</p>
+          <p class="why" data-a><b>Por qué la pensamos para ti:</b> cuando escribes, razonas. Explicas paso a paso desde lo que viviste. Esta dirección le da a eso forma de columna de opinión.</p>
           <div class="swatches" data-a>
             <span style="--c:#17302C"><b>Tinta</b>Solidez</span>
             <span style="--c:#F4EFE6" class="sw-line"><b>Papel</b>Cercanía</span>
@@ -171,7 +209,7 @@ export const slideDefs: SlideDef[] = [
     bg: '#F4EFE6',
     stage: `
       <header class="sec-head sec-head--row">
-        ${label('DIRECCIÓN 01 · ASÍ SE VE EN TU PERFIL', 'ac-d1')}
+        ${label('DIRECCIÓN 01 · ASÍ SE VERÍAN TUS PUBLICACIONES', 'ac-d1')}
         <p class="lead lead--side" data-a>Carrusel, pregunta y opinión. Cambia el fondo, la foto y el largo del titular; folio, pie y subrayado siempre en el mismo lugar.</p>
       </header>
       <div class="trio">
@@ -192,7 +230,8 @@ export const slideDefs: SlideDef[] = [
         <div class="dir-copy">
           ${label('DIRECCIÓN 02', 'ac-d2')}
           <h2 class="dir-title d2-font" data-a>CUADERNO <span class="c-wrap">CORREGIDO${circle()}</span></h2>
-          <p class="lead" data-a>La identidad funciona como el cuaderno corregido de una empresaria: una estructura firme que ordena y la mano de Gaby que marca, tacha y corrige.</p>
+          <p class="lead" data-a>Tu identidad como el cuaderno corregido de una empresaria: una estructura firme que ordena y tu mano, que marca, tacha y corrige.</p>
+          <p class="why" data-a><b>Por qué la pensamos para ti:</b> tu forma de enseñar es corregir. «No necesitas más clientes, necesitas que vuelvan los que tienes.» Esta dirección convierte ese gesto en tu firma visual.</p>
           <div class="swatches" data-a>
             <span style="--c:#17302C"><b>Tinta</b>Opinión</span>
             <span style="--c:#FAFAFA" class="sw-line"><b>Blanco roto</b>Respiro</span>
@@ -220,7 +259,7 @@ export const slideDefs: SlideDef[] = [
     bg: '#FAFAFA',
     stage: `
       <header class="sec-head sec-head--row">
-        ${label('DIRECCIÓN 02 · ASÍ SE VE EN TU PERFIL', 'ac-d2')}
+        ${label('DIRECCIÓN 02 · ASÍ SE VERÍAN TUS PUBLICACIONES', 'ac-d2')}
         <p class="lead lead--side" data-a>Error común, carrusel y lectura doble. Cada pieza lleva un recurso de estructura y, como mucho, una corrección a mano.</p>
       </header>
       <div class="trio">
@@ -239,7 +278,7 @@ export const slideDefs: SlideDef[] = [
     stage: `
       <header class="sec-head sec-head--row">
         ${label('04 · CARA A CARA')}
-        <h2 class="title title--m" data-a>El mismo mensaje, <span class="ac">en cada voz.</span></h2>
+        <h2 class="title title--m" data-a>Tu mismo mensaje, <span class="ac">en cada voz.</span></h2>
       </header>
       <div class="vs">
         <div class="vs-piece" data-a>${P.d1Entiende}<span class="label">DIRECCIÓN 01</span></div>
@@ -282,7 +321,7 @@ export const slideDefs: SlideDef[] = [
           <div class="ig-grid ig-grid--2">${P.gridD2}</div>
         </div>
         <div class="perfil-copy">
-          ${label('05 · TU PERFIL DE INSTAGRAM')}
+          ${label('05 · ASÍ SE VERÍA TU PERFIL')}
           <div class="toggle" role="tablist" aria-label="Dirección" data-a>
             <button role="tab" aria-selected="true" data-dir="1">Dirección 01</button>
             <button role="tab" aria-selected="false" data-dir="2">Dirección 02</button>
@@ -309,8 +348,8 @@ export const slideDefs: SlideDef[] = [
     bg: '#6B2408',
     stage: `
       <header class="sec-head">
-        ${label('06 · ELIJAS LA QUE ELIJAS')}
-        <h2 class="title" data-a>Las dos cuentan el mismo método.</h2>
+        ${label('06 · LO QUE NO CAMBIA')}
+        <h2 class="title" data-a>Elijas la que elijas, tu método es el mismo.</h2>
       </header>
       <ol class="metodo">
         <li data-a><span class="m-n">01</span><b>ENTENDER</b><span>Qué está pasando de verdad.</span></li>
@@ -334,7 +373,8 @@ export const slideDefs: SlideDef[] = [
     stage: `
       <header class="sec-head">
         ${label('07 · TU DECISIÓN')}
-        <h2 class="title" data-a>Ahora eliges <span class="u-wrap">tú${underline()}</span>.</h2>
+        <h2 class="title" data-a>Ahora eliges <span class="u-wrap">tú${underline()}</span>, Gaby.</h2>
+        <p class="lead" data-a>No hay una respuesta correcta: las dos funcionan. Quédate con la que sientas más tuya cuando te imagines publicando con ella todos los días.</p>
       </header>
       <div class="choose">
         <article class="choice choice--1" data-a>

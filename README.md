@@ -20,6 +20,7 @@ Teclado: ← → ↑ ↓, Espacio, PageUp/PageDown, Inicio/Fin y `F` para pantal
 ## Secciones
 
 1. Portada: el título alterna entre la Dirección 01 y la 02.
+2. Antes de empezar: lo que vimos en Gaby (perfil, voz, imagen, historia) y en qué nos basamos.
 2. Punto de partida: conservar, actualizar, dejar fuera y la pregunta del brief.
 3. La idea: el cuaderno de una empresaria y las marcas de mano (círculo, tachado, flecha, selección).
 4. Dos caminos.

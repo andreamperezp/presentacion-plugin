@@ -257,7 +257,7 @@ choose.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b) =>
     const n = Number(b.dataset.pick)
     choose.dataset.pick = String(n)
     choose.querySelectorAll('.choice-btn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
-    picked.innerHTML = `Elegiste la <b>${pickNames[n - 1]}</b>. Avísanos y empezamos a producir con ella.`
+    picked.innerHTML = `Elegiste la <b>${pickNames[n - 1]}</b>. Cuéntanos y empezamos a producir con ella.`
   }),
 )
 
