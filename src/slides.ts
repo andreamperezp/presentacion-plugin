@@ -24,52 +24,48 @@ export const slideDefs: SlideDef[] = [
     theme: 'light',
     bg: NEUTRO,
     stage: `
-      <div class="n-hola">
-        <div class="n-hola-copy">
+      <div class="n-open">
+        <div class="n-open-copy">
           ${label('PLUGIN CREATIVO · PARA GABY RIVERO · DICIEMBRE 2026')}
-          <h1 class="n-title" data-a>Hola, Gaby.</h1>
-          <p class="n-lead" data-a>Antes de mostrarte las propuestas, queremos contarte cómo llegamos a ellas. No partimos de una plantilla: revisamos tu cuenta pieza por pieza, leímos lo que escribes y miramos cómo te muestras.</p>
+          <h1 class="n-title" data-a>Antes de diseñar, <i>te escuchamos.</i></h1>
+          <p class="n-lead" data-a>Revisamos tu cuenta pieza por pieza, leímos lo que escribes y miramos cómo te muestras. De ahí salen las dos propuestas que vas a ver.</p>
         </div>
-        <ol class="n-vimos">
-          <li data-a><span class="n-k">Tu perfil</span><p>521 mil personas ya te siguen. Lo que falta es orden: cada reel usa otra letra y otro color, y los destacados hablan de restaurantes, no de lo que enseñas.</p></li>
-          <li data-a><span class="n-k">Tu voz</span><p>«Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.» No prometes resultados: explicas qué ordenar primero.</p></li>
-          <li data-a><span class="n-k">Tu imagen</span><p>Tus lentes y tu mirada a cámara son lo que la gente reconoce. Por eso están en las dos propuestas, y los platos dejan de ser el fondo.</p></li>
-          <li data-a><span class="n-k">Tu historia</span><p>Empezaste de cero y hablas desde lo vivido. Esa honestidad es tu autoridad, y es el punto de partida de todo lo que vas a ver.</p></li>
-        </ol>
+        <div class="n-fan">
+          <figure class="n-card n-card--1" data-a>${img('b-pared-rosa')}<figcaption><b>Tu voz</b>Hablas mirando a cámara, sin rodeos.</figcaption></figure>
+          <figure class="n-card n-card--2" data-a>${img('b-auto')}<figcaption><b>Tu imagen</b>Tus lentes son lo que la gente reconoce.</figcaption></figure>
+          <figure class="n-card n-card--3" data-a>${img('b-detras-camara')}<figcaption><b>Tu historia</b>Empezaste de cero y tienes un equipo detrás.</figcaption></figure>
+          <span class="n-stat" data-a><b>521 mil</b>personas ya te siguen</span>
+        </div>
       </div>
-      <div class="scroll-cue" aria-hidden="true"><span></span></div>`,
+      <div class="marquee" aria-hidden="true"><div class="marquee-track">${Array(2)
+        .fill(
+          '<span>«Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.»</span><i>✳</i><span>«No siempre necesitamos hacer más, sino hacer mejor.»</span><i>✳</i><span>«Sé lo que cuesta empezar de cero.»</span><i>✳</i><span>«¿De qué sirve vender más si tus números no son rentables?»</span><i>✳</i>',
+        )
+        .join('')}</div></div>`,
   },
   {
     id: 'que-vas-a-ver',
-    name: 'Qué vas a ver',
+    name: 'Dos maneras de contarte',
     look: 'neutral',
     theme: 'light',
     bg: NEUTRO,
     stage: `
-      <header class="sec-head">
-        ${label('QUÉ VAS A VER')}
-        <h2 class="n-title n-title--m" data-a>Dos presentaciones, una detrás de otra.</h2>
-        <p class="n-lead" data-a>Cada una es una forma distinta de contar quién eres. Míralas como si ya fueran tu perfil. Al final las ponemos lado a lado y eliges.</p>
-      </header>
-      <div class="n-rutas">
-        <a class="n-ruta" href="#3" data-go="2" data-a>
-          <span class="n-num">1</span>
-          <span class="label">PRIMERA PRESENTACIÓN · SECCIONES 3 A 7</span>
-          <span class="n-ruta-name">Ruta A · Autoridad editorial</span>
-          <span class="n-ruta-idea">«Ordenar la casa»</span>
-          <p>Tu identidad como el cuaderno corregido de una empresaria: letra grande, fotos en blanco y negro y tu mano que marca, tacha y corrige. Habla de criterio.</p>
-          <span class="n-swatch"><i style="--c:#17302C"></i><i style="--c:#6B2408"></i><i style="--c:#FF6B2C"></i><i style="--c:#FAFAFA"></i></span>
-          <span class="label n-go">EMPEZAR POR AQUÍ →</span>
+      <div class="split">
+        <a class="split-half split-a" href="#3" data-go="2" data-a>
+          <span class="split-label">PRESENTACIÓN 1 · RUTA A</span>
+          <span class="split-a-title">ORDENAR<br /><span class="c-wrap">LA CASA${circle()}</span></span>
+          <span class="split-sub">Autoridad editorial. Tu criterio, que marca, tacha y corrige.</span>
+          ${img('gaby-telefono-recorte', 'split-cut')}
+          <span class="split-go">Ver la ruta A →</span>
         </a>
-        <a class="n-ruta" href="#8" data-go="7" data-a>
-          <span class="n-num">2</span>
-          <span class="label">SEGUNDA PRESENTACIÓN · SECCIONES 8 A 12</span>
-          <span class="n-ruta-name">Ruta B · De frente y de cerca</span>
-          <span class="n-ruta-idea">«Gaby es la marca»</span>
-          <p>Tú al frente, en dos registros: de frente, la empresaria que opina con criterio; de cerca, la persona que trabaja, sonríe y tiene un equipo detrás.</p>
-          <span class="n-swatch"><i style="--c:#68002C"></i><i style="--c:#441910"></i><i style="--c:#E098AC"></i><i style="--c:#FFF8D5"></i></span>
-          <span class="label n-go">IR A LA RUTA B →</span>
+        <a class="split-half split-b" href="#8" data-go="7" data-a>
+          <span class="split-label">PRESENTACIÓN 2 · RUTA B</span>
+          <span class="split-b-title"><b>De frente</b><i>y de cerca.</i></span>
+          <span class="split-sub">Tú al frente, en dos registros: la empresaria y la persona.</span>
+          ${img('b-estudio-recorte', 'split-cut')}
+          <span class="split-go">Ver la ruta B →</span>
         </a>
+        <p class="split-note" data-a>Dos maneras de contarte. <i>Mira las dos; al final eliges.</i></p>
       </div>`,
   },
 
