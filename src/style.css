@@ -2356,43 +2356,6 @@ body.is-idle .cursor,
     display: none;
   }
 }
-.loader {
-  position: fixed;
-  inset: 0;
-  background: #e7e4de;
-  z-index: 200;
-  display: grid;
-  place-items: center;
-}
-.loader-mark {
-  opacity: 0;
-  color: var(--n-ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-.loader-mark b {
-  font: 400 64px/1 var(--n-serif);
-  letter-spacing: -0.01em;
-}
-.loader-mark span {
-  font: 600 12px/1 var(--n-sans);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--n-muted);
-}
-.loader-bar {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 3px;
-  width: 100%;
-  background: var(--n-ink);
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue span,
   .marquee-track {
@@ -2925,7 +2888,6 @@ html.web .interlude-steps i {
   .progress,
   .cursor,
   .nav,
-  .loader,
   .scroll-cue,
   .to-top {
     display: none !important;

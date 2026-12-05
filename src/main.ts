@@ -49,7 +49,6 @@ const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 1
 
 const app = document.getElementById('app')!
 app.innerHTML = `
-  <div class="loader"><span class="loader-mark"><b>Hola, Gaby.</b><span>Dos propuestas para tu marca</span></span><i class="loader-bar"></i></div>
   <div class="progress"></div>
   <div class="cursor is-hidden"></div>
   <nav class="nav" aria-label="Navegación">
@@ -312,20 +311,7 @@ if (flow && initial > 0) document.fonts.ready.then(jumpToInitial)
 
 addEventListener('beforeprint', () => panels.forEach((_, i) => playEntry(i)))
 
-async function boot() {
-  const loader = document.querySelector<HTMLElement>('.loader')!
-  const bar = loader.querySelector('.loader-bar')!
-  const mark = loader.querySelector('.loader-mark')!
-  if (reduced) {
-    await document.fonts.ready
-    loader.remove()
-    ready = true
-    return
-  }
-  gsap.to(mark, { opacity: 1, duration: 0.6, ease })
-  await Promise.all([document.fonts.ready, gsap.to(bar, { scaleX: 1, duration: 1.1, ease: 'power2.inOut' })])
-  await gsap.to(loader, { yPercent: -100, duration: 1, ease: 'expo.inOut', delay: 0.1 })
-  loader.remove()
+// Sin pantalla de carga: las entradas se activan en cuanto están las fuentes.
+document.fonts.ready.then(() => {
   ready = true
-}
-boot()
+})
