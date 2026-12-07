@@ -19,6 +19,8 @@ npm run build    # carpeta estática en dist/
 
 Abajo a la izquierda, una etiqueta indica siempre en qué mundo estás.
 
+En escritorio la navegación es paso a paso: un gesto de rueda o trackpad (o un deslizamiento) pasa a la sección siguiente o anterior completa, y el botón «Siguiente» de abajo al centro muestra a dónde lleva. En móvil y tablet el scroll es normal.
+
 ## Secciones
 
 1. Dos rutas para Gaby · 2. Te escuchamos · 3. Entrada a la Ruta A · 4–9. Ruta A (concepto, sistema, publicaciones ×3, perfil) ·

@@ -941,6 +941,113 @@ b {
   }
 }
 
+/* ───────────── Botón "Siguiente" (escritorio) ───────────── */
+
+.siguiente {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 22px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--p-texto);
+  color: var(--p-bg);
+  box-shadow: 0 12px 36px rgb(0 0 0 / 0.35);
+  transition: background 0.5s, color 0.5s, transform 0.4s var(--ease);
+}
+.siguiente:hover {
+  transform: translateX(-50%) translateY(-3px);
+}
+.siguiente:focus-visible {
+  outline: 2px solid var(--p-verde);
+  outline-offset: 3px;
+}
+.siguiente[hidden] {
+  display: none;
+}
+.siguiente-txt {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+}
+.siguiente small {
+  font: 700 9px/1 var(--dmsans);
+  letter-spacing: 0.2em;
+  opacity: 0.6;
+}
+.siguiente b {
+  font: 600 14px/1.1 var(--dmsans);
+  max-width: 280px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.siguiente i {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--p-verde);
+  color: var(--p-bg);
+  animation: empuje 1.8s var(--ease) infinite;
+}
+.siguiente i svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform: rotate(180deg);
+}
+@keyframes empuje {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+.siguiente[data-look='ra'] {
+  background: var(--a-tinta);
+  color: var(--a-blanco);
+}
+.siguiente[data-look='ra'] i {
+  background: var(--a-resaltador);
+  color: var(--a-tinta);
+}
+.siguiente[data-look='rb'] {
+  background: var(--b-arena);
+  color: var(--b-tinta);
+  box-shadow: 0 0 0 1px rgb(30 23 20 / 0.15), 0 12px 36px rgb(0 0 0 / 0.25);
+}
+.siguiente[data-look='rb'] i {
+  background: var(--b-vino);
+  color: #fff;
+}
+.scroll-cue {
+  display: none;
+}
+html.web .siguiente {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .siguiente i {
+    animation: none;
+  }
+}
+
 /* ───────────── Indicador de mundo, navegación, progreso, cursor ───────────── */
 
 .mundo {
@@ -1418,6 +1525,7 @@ html.web .to-top svg {
   .cursor,
   .nav,
   .mundo,
+  .siguiente,
   .scroll-cue,
   .to-top {
     display: none !important;

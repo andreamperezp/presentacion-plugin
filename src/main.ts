@@ -50,6 +50,7 @@ app.innerHTML = `
   <div class="progress"></div>
   <div class="mundo" aria-live="polite"><i></i><span></span></div>
   <div class="cursor is-hidden"></div>
+  <button class="siguiente" type="button" aria-label="Ir a la siguiente sección"><span class="siguiente-txt"><small>SIGUIENTE</small><b></b></span><i>${ARROW}</i></button>
   <nav class="nav" aria-label="Navegación">
     <button class="nav-btn nav-home" type="button" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button>
     <button class="nav-btn nav-prev" type="button" aria-label="Sección anterior">${ARROW}</button>
@@ -116,15 +117,24 @@ let ready = false
 let active = -1
 const visible = panels.map(() => false)
 
+let moving = false
 function go(i: number) {
   i = Math.max(0, Math.min(N - 1, i))
+  if (!flow && i !== active) moving = true
   // Saltos largos (volver al inicio) duran más para que se vean pasar las secciones.
   const duration = reduced ? 0 : Math.min(3, 1.25 + Math.max(0, Math.abs(i - active) - 1) * 0.15)
-  lenis.scrollTo(flow ? panels[i] : i * vh, { duration, easing: (t) => 1 - Math.pow(1 - t, 4), lock: true })
+  lenis.scrollTo(flow ? panels[i] : i * vh, {
+    duration,
+    easing: (t) => 1 - Math.pow(1 - t, 4),
+    lock: true,
+    onComplete: () => (moving = false),
+  })
 }
 
 // Indicador fijo de en qué "mundo" estás: Plugin, Ruta A o Ruta B.
 const mundo = document.querySelector<HTMLElement>('.mundo')!
+const siguiente = document.querySelector<HTMLButtonElement>('.siguiente')!
+const siguienteNombre = siguiente.querySelector('b')!
 const mundos = { plugin: 'PLUGIN CREATIVO', ra: 'RUTA A · ORDENAR LA CASA', rb: 'RUTA B · DE FRENTE Y DE CERCA' }
 
 function setActive(a: number) {
@@ -137,6 +147,9 @@ function setActive(a: number) {
   navPrev.disabled = a === 0
   navHome.hidden = a === 0
   navNext.hidden = a === N - 1
+  siguiente.hidden = a === N - 1
+  if (a < N - 1) siguienteNombre.textContent = slideDefs[a + 1].name
+  siguiente.dataset.look = slideDefs[a + 1]?.look ?? look
 }
 
 function setVisible(i: number, show: boolean) {
@@ -194,19 +207,65 @@ function layout(s: number) {
   setActive(Math.max(0, Math.min(N - 1, Math.round(s))))
 }
 
-// Al soltar el scroll entre dos secciones, se asienta en la más cercana en la dirección del gesto.
-let snapTimer = 0
-lenis.on('scroll', () => {
-  if (flow) return
-  clearTimeout(snapTimer)
-  snapTimer = window.setTimeout(() => {
-    const s = lenis.scroll / vh
-    const base = Math.floor(s)
-    const frac = s - base
-    if (lenis.isScrolling || frac < 0.002 || frac > 0.998) return
-    go(lenis.direction >= 0 ? base + (frac > 0.15 ? 1 : 0) : base + (frac > 0.85 ? 1 : 0))
-  }, 200)
-})
+// Escritorio: un gesto = una sección. La rueda o el trackpad ya no mueven la cortina a medias:
+// en cuanto el gesto supera un umbral, se pasa a la sección siguiente o anterior completa.
+// Se ignora la inercia del trackpad hasta que el gesto termina (pausa de 200 ms sin eventos).
+if (!flow) {
+  let acc = 0
+  let lastWheel = 0
+  let needPause = false
+  addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault()
+      e.stopImmediatePropagation()
+      const now = performance.now()
+      const gap = now - lastWheel
+      lastWheel = now
+      if (moving) {
+        needPause = true
+        return
+      }
+      if (needPause) {
+        if (gap < 200) return
+        needPause = false
+      }
+      if (gap > 200) acc = 0
+      acc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX
+      if (Math.abs(acc) < 40) return
+      const dir = acc > 0 ? 1 : -1
+      acc = 0
+      needPause = true
+      go(active + dir)
+    },
+    { passive: false, capture: true },
+  )
+  // Pantallas táctiles grandes en horizontal: un deslizamiento = una sección.
+  let touchY = 0
+  addEventListener('touchstart', (e) => (touchY = e.touches[0].clientY), { passive: true, capture: true })
+  addEventListener(
+    'touchmove',
+    (e) => {
+      e.preventDefault()
+      e.stopImmediatePropagation()
+    },
+    { passive: false, capture: true },
+  )
+  addEventListener('touchend', (e) => {
+    const dy = touchY - e.changedTouches[0].clientY
+    if (Math.abs(dy) > 50 && !moving) go(active + (dy > 0 ? 1 : -1))
+  })
+  // Si se arrastra la barra de scroll, se asienta en la sección más cercana.
+  let snapTimer = 0
+  lenis.on('scroll', () => {
+    if (moving) return
+    clearTimeout(snapTimer)
+    snapTimer = window.setTimeout(() => {
+      const s = lenis.scroll / vh
+      if (!moving && Math.abs(s - Math.round(s)) > 0.002) go(Math.round(s))
+    }, 160)
+  })
+}
 
 gsap.ticker.lagSmoothing(0)
 gsap.ticker.add((time) => {
@@ -261,6 +320,7 @@ addEventListener('keydown', onKey)
 
 navPrev.addEventListener('click', () => go(active - 1))
 navNext.addEventListener('click', () => go(active + 1))
+siguiente.addEventListener('click', () => go(active + 1))
 navHome.addEventListener('click', () => go(0))
 document.querySelector('.to-top')?.addEventListener('click', () => go(0))
 document.querySelectorAll<HTMLAnchorElement>('[data-go]').forEach((a) =>
