@@ -1,14 +1,12 @@
+import '@fontsource/unbounded/800.css'
+import '@fontsource/unbounded/900.css'
+import '@fontsource-variable/dm-sans/wght.css'
 import '@fontsource-variable/archivo/wdth.css'
 import '@fontsource/anton/400.css'
-import '@fontsource/newsreader/400-italic.css'
 import '@fontsource-variable/inter-tight/wght.css'
 import '@fontsource-variable/inter-tight/wght-italic.css'
 import '@fontsource/dm-mono/400.css'
 import '@fontsource/dm-mono/500.css'
-import '@fontsource/instrument-serif/400.css'
-import '@fontsource/instrument-serif/400-italic.css'
-import '@fontsource-variable/manrope/wght.css'
-import '@fontsource/herr-von-muellerhoff/400.css'
 import './style.css'
 
 import gsap from 'gsap'
@@ -50,6 +48,7 @@ const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 1
 const app = document.getElementById('app')!
 app.innerHTML = `
   <div class="progress"></div>
+  <div class="mundo" aria-live="polite"><i></i><span></span></div>
   <div class="cursor is-hidden"></div>
   <nav class="nav" aria-label="Navegación">
     <button class="nav-btn nav-home" type="button" aria-label="Volver al inicio" title="Volver al inicio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 9.5V20h12V9.5"/></svg></button>
@@ -124,9 +123,16 @@ function go(i: number) {
   lenis.scrollTo(flow ? panels[i] : i * vh, { duration, easing: (t) => 1 - Math.pow(1 - t, 4), lock: true })
 }
 
+// Indicador fijo de en qué "mundo" estás: Plugin, Ruta A o Ruta B.
+const mundo = document.querySelector<HTMLElement>('.mundo')!
+const mundos = { plugin: 'PLUGIN CREATIVO', ra: 'RUTA A · ORDENAR LA CASA', rb: 'RUTA B · DE FRENTE Y DE CERCA' }
+
 function setActive(a: number) {
   if (a === active) return
   active = a
+  const look = slideDefs[a].look
+  document.body.dataset.look = look
+  mundo.querySelector('span')!.textContent = mundos[look]
   history.replaceState(null, '', `#${a + 1}`)
   navPrev.disabled = a === 0
   navHome.hidden = a === 0
@@ -216,19 +222,6 @@ addEventListener('resize', () => {
   if (!flow) lenis.scrollTo(s * vh, { immediate: true, force: true })
 })
 
-/* ───────────── Elegir ───────────── */
-
-const picked = document.querySelector<HTMLElement>('.picked')!
-const choose = document.querySelector<HTMLElement>('.choose')!
-const pickNames = ['Ruta A · Autoridad editorial', 'Ruta B · De frente y de cerca']
-choose.querySelectorAll<HTMLButtonElement>('.choice-btn').forEach((b) =>
-  b.addEventListener('click', () => {
-    const n = Number(b.dataset.pick)
-    choose.dataset.pick = String(n)
-    choose.querySelectorAll('.choice-btn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)))
-    picked.innerHTML = `Elegiste la <b>${pickNames[n - 1]}</b>. Cuéntanos y empezamos a producir con ella.`
-  }),
-)
 
 /* ───────────── Navegación ───────────── */
 
@@ -291,7 +284,7 @@ addEventListener('pointermove', (e) => {
   cur.tx = e.clientX
   cur.ty = e.clientY
   cursor.classList.remove('is-hidden')
-  cursor.classList.toggle('is-big', !!(e.target as HTMLElement).closest('a, button, .piece'))
+  cursor.classList.toggle('is-big', !!(e.target as HTMLElement).closest('a, button, .pieza'))
   document.body.classList.remove('is-idle')
   clearTimeout(idleTimer)
   idleTimer = window.setTimeout(() => document.body.classList.add('is-idle'), 2500)

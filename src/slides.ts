@@ -1,429 +1,413 @@
-import { circle, strike, arrow } from './marks'
-import * as P from './pieces'
+// Contenido de cada sección. Tres "mundos" visuales:
+//   plugin → nuestra voz (oscuro, Unbounded + DM Sans)
+//   ra     → Ruta A · Ordenar la casa (Tinta, naranja, Anton + Archivo)
+//   rb     → Ruta B · De frente y de cerca (arena, vino, Inter Tight + DM Mono)
+// Las piezas son las páginas de los PDF exportadas tal cual: nunca se recortan ni se deforman.
+
+export type Look = 'plugin' | 'ra' | 'rb'
 
 export interface SlideDef {
   id: string
   name: string
-  /** neutral = nuestra voz (introducción y cierre); ra / rb = cada ruta con su propia identidad. */
-  look: 'neutral' | 'ra' | 'rb'
+  look: Look
   theme: 'dark' | 'light'
   bg: string
   stage: string
 }
 
-const img = (name: string, cls = '') => `<img class="${cls}" src="./img/${name}.webp" alt="" decoding="async" />`
-const label = (t: string, cls = '') => `<p class="label ${cls}" data-a>${t}</p>`
-const NEUTRO = '#E7E4DE'
+const pieza = (name: string, cls = '') =>
+  `<figure class="pieza ${cls}"><img src="./piezas/${name}.webp" alt="" decoding="async" /></figure>`
+const reel = (name: string) =>
+  `<figure class="telefono"><div class="telefono-pantalla"><img src="./piezas/${name}.webp" alt="" decoding="async" /></div></figure>`
+const foto = (name: string, cls = '') => `<img class="${cls}" src="./piezas/${name}.webp" alt="" decoding="async" />`
+const logoA = (v: 'blanco' | 'tinta', cls = '') => `<img class="logo-a ${cls}" src="./logos/ruta-a-${v}.png" alt="Gaby Sin Fronteras · Ruta A" />`
+const logoB = (cls = '') => `<img class="logo-b ${cls}" src="./logos/ruta-b.svg" alt="Gaby Sin Fronteras · Ruta B" />`
+const plugin = (cls = '') => `<img class="logo-plugin ${cls}" src="./brand/plugin-logo-blanco.png" alt="Plugin Creativo" />`
+const eyebrow = (t: string) => `<p class="eyebrow" data-a>${t}</p>`
+
+/** Barra que identifica en qué ruta estás: se repite igual en todas las secciones de esa ruta. */
+const barraA = (tema: string) =>
+  `<header class="ruta-barra" data-a><span class="ruta-chip">RUTA A</span><span>ORDENAR LA CASA</span><span class="ruta-tema">${tema}</span></header>`
+const barraB = (tema: string) =>
+  `<header class="ruta-barra" data-a><span class="ruta-chip">RUTA B</span><span>DE FRENTE Y DE CERCA</span><span class="ruta-tema">${tema}</span></header>`
+
+const PLUGIN_BG = '#07091A'
 
 export const slideDefs: SlideDef[] = [
-  /* ───────────── Introducción (neutral) ───────────── */
+  /* ───────────── Plugin · apertura ───────────── */
   {
-    id: 'hola',
-    name: 'Hola, Gaby',
-    look: 'neutral',
-    theme: 'light',
-    bg: NEUTRO,
+    id: 'inicio',
+    name: 'Para Gaby',
+    look: 'plugin',
+    theme: 'dark',
+    bg: PLUGIN_BG,
     stage: `
-      <div class="n-open">
-        <div class="n-open-copy">
-          ${label('PLUGIN CREATIVO · PARA GABY RIVERO · DICIEMBRE 2026')}
-          <h1 class="n-title" data-a>Antes de diseñar, <i>te escuchamos.</i></h1>
-          <p class="n-lead" data-a>Revisamos tu cuenta pieza por pieza, leímos lo que escribes y miramos cómo te muestras. De ahí salen las dos propuestas que vas a ver.</p>
+      <div class="p-hero">
+        <div class="p-hero-copy">
+          <p class="p-pill" data-a><i></i>PROPUESTA DE IDENTIDAD · DICIEMBRE 2026</p>
+          <h1 class="p-title" data-a>DOS RUTAS<br /><span class="p-outline">PARA GABY.</span></h1>
+          <p class="p-lead" data-a>Revisamos tu cuenta pieza por pieza, leímos lo que escribes y miramos cómo te muestras. De ahí salen dos maneras de construir <b>Gaby Sin Fronteras</b>. Recórrelas como si ya fueran tu perfil.</p>
         </div>
-        <div class="n-fan">
-          <figure class="n-card n-card--1" data-a>${img('b-pared-rosa')}<figcaption><b>Tu voz</b>Hablas mirando a cámara, sin rodeos.</figcaption></figure>
-          <figure class="n-card n-card--2" data-a>${img('b-auto')}<figcaption><b>Tu imagen</b>Tus lentes son lo que la gente reconoce.</figcaption></figure>
-          <figure class="n-card n-card--3" data-a>${img('b-detras-camara')}<figcaption><b>Tu historia</b>Empezaste de cero y tienes un equipo detrás.</figcaption></figure>
-          <span class="n-stat" data-a><b>521 mil</b>personas ya te siguen</span>
+        <div class="p-hero-logos" data-a>
+          <a class="p-logo-card p-logo-card--a" href="#3" data-go="2">${logoA('blanco')}<span>RUTA A</span></a>
+          <a class="p-logo-card p-logo-card--b" href="#10" data-go="9">${logoB()}<span>RUTA B</span></a>
         </div>
       </div>
-      <div class="marquee" aria-hidden="true"><div class="marquee-track">${Array(2)
-        .fill(
-          '<span>«Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.»</span><i>✳</i><span>«No siempre necesitamos hacer más, sino hacer mejor.»</span><i>✳</i><span>«Sé lo que cuesta empezar de cero.»</span><i>✳</i><span>«¿De qué sirve vender más si tus números no son rentables?»</span><i>✳</i>',
-        )
-        .join('')}</div></div>`,
+      <footer class="p-firma" data-a>${plugin()}<span>Plugin Creativo · Estrategia, creatividad y publicidad</span></footer>
+      <div class="scroll-cue" aria-hidden="true"><span></span></div>`,
   },
   {
-    id: 'que-vas-a-ver',
-    name: 'Dos maneras de contarte',
-    look: 'neutral',
-    theme: 'light',
-    bg: NEUTRO,
+    id: 'lo-que-vimos',
+    name: 'Lo que vimos',
+    look: 'plugin',
+    theme: 'dark',
+    bg: PLUGIN_BG,
     stage: `
-      <div class="split">
-        <a class="split-half split-a" href="#3" data-go="2" data-a>
-          <span class="split-label">PRESENTACIÓN 1 · RUTA A</span>
-          <span class="split-a-title">ORDENAR<br /><span class="c-wrap">LA CASA${circle()}</span></span>
-          <span class="split-sub">Autoridad editorial. Tu criterio, que marca, tacha y corrige.</span>
-          ${img('gaby-telefono-recorte', 'split-cut')}
-          <span class="split-go">Ver la ruta A →</span>
-        </a>
-        <a class="split-half split-b" href="#9" data-go="8" data-a>
-          <span class="split-label">PRESENTACIÓN 2 · RUTA B</span>
-          <span class="split-b-title"><b>De frente</b><i>y de cerca.</i></span>
-          <span class="split-sub">Tú al frente, en dos registros: la empresaria y la persona.</span>
-          ${img('b-estudio-recorte', 'split-cut')}
-          <span class="split-go">Ver la ruta B →</span>
-        </a>
-        <p class="split-note" data-a>Dos maneras de contarte. <i>Mira las dos; al final eliges.</i></p>
+      <header class="p-head">
+        ${eyebrow('ANTES DE DISEÑAR')}
+        <h2 class="p-title p-title--m" data-a>TE ESCUCHAMOS. <span class="p-outline">ESTO VIMOS.</span></h2>
+      </header>
+      <ol class="p-vimos">
+        <li data-a><span class="p-n">01</span><b>TU PERFIL</b><p>521 mil personas ya te siguen. Lo que falta es orden: cada pieza usa otra letra y otro color, y los destacados hablan de restaurantes, no de lo que enseñas.</p></li>
+        <li data-a><span class="p-n">02</span><b>TU VOZ</b><p>«Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.» No prometes resultados: explicas qué ordenar primero.</p></li>
+        <li data-a><span class="p-n">03</span><b>TU IMAGEN</b><p>Tus lentes y tu mirada a cámara son lo que la gente reconoce. Están en las dos rutas, y los platos dejan de ser el fondo.</p></li>
+        <li data-a><span class="p-n">04</span><b>TU HISTORIA</b><p>Venezolana, inmigrante, empezaste de cero. Hablas desde lo vivido, y esa honestidad es tu autoridad.</p></li>
+      </ol>
+      <div class="p-brief" data-a>
+        <span class="eyebrow">LO QUE TU MARCA TIENE QUE RESPONDER</span>
+        <p><b>¿Quién es?</b> Una empresaria que empezó de cero y habla desde lo vivido.</p>
+        <p><b>¿Qué resuelve?</b> Ordenar prioridades antes de invertir más.</p>
+        <p><b>¿Por qué confiar?</b> Muestra su criterio, no promete resultados.</p>
       </div>`,
   },
 
-  /* ───────────── Ruta A · Autoridad editorial ───────────── */
+  /* ───────────── Plugin · entrada a la Ruta A ───────────── */
   {
-    id: 'antes-de-a',
-    name: 'Primero, la propuesta A',
-    look: 'neutral',
-    theme: 'light',
-    bg: NEUTRO,
+    id: 'entrada-a',
+    name: 'Ruta A',
+    look: 'plugin',
+    theme: 'dark',
+    bg: PLUGIN_BG,
     stage: `
-      <div class="interlude interlude--a">
-        <span class="interlude-letter" data-a>A</span>
-        <div class="interlude-copy">
-          ${label('PRIMERA PROPUESTA · RUTA A')}
-          <h2 class="n-title n-title--m" data-a>Empezamos por la A. <i>Tu criterio, al frente.</i></h2>
-          <p class="n-lead" data-a>En esta ruta la protagonista es tu forma de pensar: una estructura firme que ordena y tu mano, que marca lo importante y corrige lo que no sirve. La idea que la guía salió de tus palabras: ordenar la casa.</p>
-          <div class="interlude-steps" data-a>
-            <span class="is-next">A · Autoridad editorial <i>a continuación</i></span>
-            <span class="is-later">B · De frente y de cerca <i>después</i></span>
-          </div>
+      <div class="p-entrada">
+        <span class="p-letra" aria-hidden="true" data-a>A</span>
+        <div class="p-entrada-copy">
+          ${eyebrow('PRIMERA RUTA · 1 DE 2')}
+          <h2 class="p-title p-title--m" data-a>ORDENAR LA CASA. <span class="p-outline">TU CRITERIO AL FRENTE.</span></h2>
+          <p class="p-lead" data-a>La identidad como el cuaderno corregido de una empresaria: una estructura firme que ordena y tu mano, que marca, tacha y corrige.</p>
+          <div class="p-entrada-logo p-entrada-logo--a" data-a>${logoA('blanco')}</div>
         </div>
       </div>`,
   },
+
+  /* ───────────── Ruta A ───────────── */
   {
-    id: 'ruta-a',
-    name: 'Ruta A · Autoridad editorial',
+    id: 'a-concepto',
+    name: 'Ruta A · Concepto',
     look: 'ra',
     theme: 'dark',
     bg: '#17302C',
     stage: `
-      <div class="hero">
-        <div class="hero-copy">
-          ${label('PRIMERA PRESENTACIÓN · RUTA A · AUTORIDAD EDITORIAL')}
-          <h1 class="a-hero-title" data-a>ORDENAR<br /><span class="c-wrap">LA CASA${circle()}</span></h1>
-          <p class="lead" data-a>La identidad funciona como el cuaderno corregido de una empresaria: una <b>estructura firme</b> que ordena y <b>tu mano</b>, que marca, tacha y corrige. El orden te da autoridad; la corrección es tu criterio.</p>
-          <blockquote class="a-quote" data-a><em>«No todos los negocios necesitan más publicidad. Algunos necesitan ordenar la casa antes de invitar a más gente a entrar.»</em><span>Gaby · 2 dic 2026</span></blockquote>
-          <p class="why why--dark" data-a><b>Por qué la pensamos para ti:</b> tu forma de enseñar es corregir. «No necesitas más clientes, necesitas que vuelvan los que tienes.» Esta ruta convierte ese gesto en tu firma visual.</p>
-        </div>
-        <div class="a-fan">
-          <div class="a-fan-item a-fan-item--1" data-a>${P.aError}</div>
-          <div class="a-fan-item a-fan-item--2" data-a>${P.aNota}</div>
-          <div class="a-fan-item a-fan-item--3" data-a>${P.aCriterio}</div>
-        </div>
-      </div>`,
-  },
-  {
-    id: 'ruta-a-idea',
-    name: 'Ruta A · Tu mano',
-    look: 'ra',
-    theme: 'light',
-    bg: '#FAFAFA',
-    stage: `
-      <div class="idea">
-        <div class="idea-copy">
-          ${label('RUTA A · LA ESTRUCTURA Y TU MANO', 'ac-a')}
-          <h2 class="a-title" data-a>UNA ESTRUCTURA QUE ORDENA. <span class="hl">TU MANO QUE CORRIGE.</span></h2>
-          <ul class="pillars" data-a>
-            <li><b>Solidez y experiencia</b><span>La estructura: letra gigante, números y retícula. Todo tiene un lugar, como un negocio ordenado.</span></li>
-            <li><b>Empatía y entendimiento</b><span>Tu voz real: la «Nota de Gaby» y frases cortas escritas a mano.</span></li>
-            <li><b>Apoyo</b><span>Recursos que explican: corregir, priorizar, decidir.</span></li>
+      ${barraA('01 · CONCEPTO')}
+      <div class="ra-concepto">
+        <div class="ra-concepto-copy">
+          <h2 class="ra-title" data-a>ORDENAR<br /><span class="ra-hl">LA CASA</span></h2>
+          <p class="ra-lead" data-a>La identidad funciona como el cuaderno corregido de una empresaria: una <b>estructura firme</b> que ordena y la <b>mano de Gaby</b> que marca, tacha y corrige. El orden da la autoridad; la corrección es su criterio.</p>
+          <p class="ra-cita" data-a>Sale de tu voz: «Algunos necesitan ordenar la casa antes de invitar a más gente a entrar».</p>
+          <ul class="ra-pilares" data-a>
+            <li><b>Solidez y experiencia</b>Estructura: Anton gigante, números, retícula.</li>
+            <li><b>Empatía y entendimiento</b>Tu voz real: Nota de Gaby y frases a mano.</li>
+            <li><b>Apoyo</b>Recursos que explican: corregir, priorizar, decidir.</li>
           </ul>
-          <p class="why" data-a><b>La regla:</b> cada pieza lleva un recurso de estructura y, como mucho, una intervención de tu mano, siempre en naranja resaltador.</p>
         </div>
-        <div class="marks-demo" data-a>
-          <div class="md-cell"><span class="md-word">CLAVE${circle()}</span><small><b>Círculo</b> · lo que hay que aprender</small></div>
-          <div class="md-cell"><span class="md-word md-grey">MITO${strike()}</span><small><b>Tachado</b> · lo que se cree y está mal</small></div>
-          <div class="md-cell">${arrow('md-arrow')}<small><b>Flecha</b> · lleva a la corrección</small></div>
-          <div class="md-cell"><span class="md-word md-box">FOCO</span><small><b>Selección</b> · enfoca una palabra</small></div>
-        </div>
+        <div class="ra-concepto-logo" data-a>${logoA('blanco')}</div>
       </div>`,
   },
   {
-    id: 'ruta-a-sistema',
+    id: 'a-sistema',
     name: 'Ruta A · Sistema',
     look: 'ra',
     theme: 'light',
     bg: '#FAFAFA',
     stage: `
-      <div class="dir">
-        <div class="dir-copy">
-          ${label('RUTA A · COLOR, LETRA Y FOTO', 'ac-a')}
-          <h2 class="a-title" data-a>CUADERNO <span class="c-wrap">CORREGIDO${circle()}</span></h2>
-          <div class="swatches" data-a>
-            <span style="--c:#17302C"><b>Tinta</b>Opinión</span>
-            <span style="--c:#FAFAFA" class="sw-line"><b>Blanco roto</b>Respiro</span>
-            <span style="--c:#6B2408"><b>Naranja profundo</b>Impacto</span>
-            <span style="--c:#FF6B2C"><b>Resaltador</b>Tu mano</span>
-            <span style="--c:#4F5754"><b>Grafito</b>Apoyo</span>
-            <span style="--c:#8A908D"><b>Gris lectura</b>Lectura doble</span>
+      ${barraA('02 · COLOR, LETRA Y MARCA')}
+      <div class="sis">
+        <div class="sis-col">
+          <h2 class="ra-title ra-title--m" data-a>EL COLOR LO PONE<br /><span class="ra-hl">LA GRÁFICA</span></h2>
+          <div class="paleta" data-a>
+            <span style="--c:#17302C"><b>Tinta</b>Solidez. Textos y fondos de opinión.</span>
+            <span style="--c:#FAFAFA" class="linea"><b>Blanco roto</b>Respiro y lectura.</span>
+            <span style="--c:#6B2408"><b>Naranja profundo</b>Impacto. Portadas y frases.</span>
+            <span style="--c:#FF6B2C"><b>Resaltador</b>La mano de Gaby: marca, tacha, corrige.</span>
+            <span style="--c:#4F5754"><b>Grafito</b>Apoyo y créditos.</span>
+            <span style="--c:#8A908D"><b>Gris lectura</b>Solo en lectura doble.</span>
           </div>
-          <div class="mix" data-a><i style="flex:45">45 % BLANCO</i><i style="flex:25">25 % TINTA</i><i style="flex:20">20 % PROFUNDO</i><i style="flex:10">10 %</i></div>
-          <div class="type-specs" data-a>
-            <p class="a-font ts-big">ESTRUCTURA <span class="script ts-script">la mano de Gaby</span></p>
-            <p><b>Anton</b> titulares y números · <b>Archivo</b> apoyo · <b>manuscrita</b> frases de hasta 5 palabras · <i class="serif-it">Newsreader itálica</i> tus citas largas</p>
-            <p><b>Foto:</b> siempre en blanco y negro, recortada o sobre color. Sin fondos de restaurante. <b>Firma fija:</b> @gabysinfronteras en el pie.</p>
+          <div class="mezcla" data-a><i style="flex:45">45 % BLANCO ROTO</i><i style="flex:25">25 % TINTA</i><i style="flex:20">20 % PROFUNDO</i><i style="flex:10">10 %</i></div>
+          <div class="tipos" data-a>
+            <p class="tipo-anton">ESTRUCTURA <small>Anton · titulares, números, palabra clave</small></p>
+            <p class="tipo-archivo">Archivo para apoyo y folios <small>Archivo 400–700 · lectura en móvil</small></p>
+            <p class="tipo-nota">La mano de Gaby · Autography <small>frases de hasta 5 palabras · licencia comercial pendiente</small></p>
           </div>
         </div>
-        <div class="dir-piece" data-a>${P.aNota}</div>
+        <div class="sis-marca" data-a>
+          <div class="marca-par">
+            <div class="marca marca--claro">${logoA('tinta')}</div>
+            <div class="marca marca--oscuro">${logoA('blanco')}</div>
+          </div>
+          <ul class="reglas">
+            <li>Firma constante: <b>@gabysinfronteras</b> en el pie de cada pieza, siempre en el mismo lugar.</li>
+            <li>La marca se reconoce por el sistema (Anton + la mano naranja), no por un logo grande.</li>
+            <li>Logo: cierre de carrusel, portada y perfil; nunca sobre la cara.</li>
+            <li>Una pieza = un recurso de estructura + como máximo una intervención de mano.</li>
+          </ul>
+        </div>
       </div>`,
   },
   {
-    id: 'ruta-a-piezas',
+    id: 'a-piezas',
     name: 'Ruta A · Publicaciones',
+    look: 'ra',
+    theme: 'light',
+    bg: '#E9EAE8',
+    stage: `
+      ${barraA('03 · PUBLICACIONES')}
+      <div class="galeria galeria--reel">
+        <div data-a>${pieza('a-antes-de-hacer-mas')}</div>
+        <div data-a>${pieza('a-necesito-mas')}</div>
+        <div data-a>${pieza('a-ordena-nota')}</div>
+        <div data-a>${reel('a-reel-no-vuelven')}</div>
+      </div>`,
+  },
+  {
+    id: 'a-piezas-2',
+    name: 'Ruta A · Más publicaciones',
+    look: 'ra',
+    theme: 'dark',
+    bg: '#17302C',
+    stage: `
+      ${barraA('04 · MÁS PUBLICACIONES')}
+      <div class="galeria galeria--4">
+        <div data-a>${pieza('a-criterio')}</div>
+        <div data-a>${pieza('a-lee-lo-oscuro')}</div>
+        <div data-a>${pieza('a-otra-empresa')}</div>
+        <div data-a>${pieza('a-sobre-mi')}</div>
+      </div>`,
+  },
+  {
+    id: 'a-piezas-3',
+    name: 'Ruta A · Serie y notas',
     look: 'ra',
     theme: 'light',
     bg: '#FAFAFA',
     stage: `
-      <header class="sec-head sec-head--row">
-        ${label('RUTA A · ASÍ SE VERÍAN TUS PUBLICACIONES', 'ac-a')}
-        <p class="lead lead--side" data-a>Error común, carrusel y lectura doble. Cambian el fondo, la foto y el recurso; los márgenes, la jerarquía y la firma, nunca.</p>
-      </header>
-      <div class="trio">
-        <div data-a>${P.aError}</div>
-        <div data-a>${P.aCriterio}</div>
-        <div data-a>${P.aDoble}</div>
+      ${barraA('05 · SERIE Y NOTAS')}
+      <div class="galeria galeria--4">
+        <div data-a>${pieza('a-serie-01')}</div>
+        <div data-a>${pieza('a-ordena-primero')}</div>
+        <div data-a>${pieza('a-vender-mas')}</div>
+        <div data-a>${pieza('a-no-puedes')}</div>
       </div>`,
   },
   {
-    id: 'ruta-a-perfil',
+    id: 'a-perfil',
     name: 'Ruta A · Tu perfil',
     look: 'ra',
     theme: 'light',
     bg: '#E9EAE8',
     stage: `
+      ${barraA('06 · TU PERFIL')}
       <div class="perfil">
-        <div class="ig" data-a>
-          <div class="ig-head">
-            <b>gabysinfronteras</b>
-            <div class="ig-row">
-              <span class="ig-avatar ig-avatar--a">${img('gaby-telefono-recorte')}</span>
-              <span class="ig-stat"><b>521 mil</b>seguidores</span><span class="ig-stat"><b>4904</b>seguidos</span>
-            </div>
-            <p class="ig-bio"><b>Gaby Rivero · Empresaria</b><br />Te ayudo a entender qué necesita tu negocio antes de invertir más.<br /><span class="ig-cta">↓ Diagnóstico empresarial</span></p>
-            <div class="ig-hl"><span><i class="h-prof">01</i>Claridad</span><span><i class="h-tinta">02</i>Criterio</span><span><i class="h-res">03</i>Aplicación</span><span><i class="ig-casos">CASOS</i>Trayectoria</span><span>${img('gaby-rayas-bn')}Sobre mí</span></div>
-          </div>
-          <div class="ig-grid">${P.gridA}</div>
-        </div>
+        <div class="perfil-img" data-a>${foto('a-perfil-telefono')}</div>
         <div class="perfil-copy">
-          ${label('RUTA A · ASÍ SE VERÍA TU PERFIL', 'ac-a')}
-          <h2 class="a-title" data-a>UN PERFIL QUE SE LEE COMO UN CUADERNO CORREGIDO.</h2>
-          <p class="lead" data-a><b>Ritmo:</b> alterna Profundo, Blanco y Tinta; nunca dos fondos iguales seguidos. Tu mano aparece como mucho una vez por fila.</p>
-          <p class="lead" data-a><b>Destacados:</b> los tres pilares numerados, más Trayectoria y Sobre mí. <b>Avatar:</b> tú, recortada sobre Profundo, reconocible a 40 px.</p>
+          <h2 class="ra-title ra-title--m" data-a>UN PERFIL QUE SE LEE COMO UN <span class="ra-hl">CUADERNO CORREGIDO</span></h2>
+          <dl class="perfil-reglas" data-a>
+            <div><dt>Ritmo</dt><dd>Alterna Profundo, Blanco y Tinta. Nunca dos fondos iguales seguidos.</dd></div>
+            <div><dt>La mano</dt><dd>Aparece como mucho una vez por fila.</dd></div>
+            <div><dt>Destacados</dt><dd>Los tres pilares numerados + Trayectoria + Sobre mí.</dd></div>
+            <div><dt>Bio</dt><dd>Quién es, qué resuelve y un solo paso siguiente.</dd></div>
+            <div><dt>Avatar</dt><dd>Gaby recortada sobre Profundo, reconocible a 40 px.</dd></div>
+          </dl>
         </div>
       </div>`,
   },
 
-  /* ───────────── Ruta B · De frente y de cerca ───────────── */
+  /* ───────────── Plugin · entrada a la Ruta B ───────────── */
   {
-    id: 'antes-de-b',
-    name: 'Ahora, la propuesta B',
-    look: 'neutral',
-    theme: 'light',
-    bg: '#E7E4DE',
+    id: 'entrada-b',
+    name: 'Ruta B',
+    look: 'plugin',
+    theme: 'dark',
+    bg: PLUGIN_BG,
     stage: `
-      <div class="interlude interlude--b">
-        <span class="interlude-letter" data-a>B</span>
-        <div class="interlude-copy">
-          ${label('SEGUNDA PROPUESTA · RUTA B')}
-          <h2 class="n-title n-title--m" data-a>Ya viste la A. <i>Ahora, otra forma de contarte.</i></h2>
-          <p class="n-lead" data-a>En la Ruta A tu criterio era el protagonista. En la B, la protagonista eres tú: tu cara, tus palabras y tu equipo, de frente y de cerca. Mismo objetivo, otra distancia.</p>
-          <div class="interlude-steps" data-a>
-            <span class="is-done">A · Autoridad editorial <i>vista</i></span>
-            <span class="is-next">B · De frente y de cerca <i>a continuación</i></span>
+      <div class="p-entrada">
+        <span class="p-letra" aria-hidden="true" data-a>B</span>
+        <div class="p-entrada-copy">
+          ${eyebrow('SEGUNDA RUTA · 2 DE 2')}
+          <h2 class="p-title p-title--m" data-a>DE FRENTE Y DE CERCA. <span class="p-outline">TÚ AL FRENTE.</span></h2>
+          <p class="p-lead" data-a>Ya viste la A, donde tu criterio era el protagonista. En la B la marca eres tú en tu ambiente real: la foto manda y el diseño acompaña.</p>
+          <div class="p-entrada-logo p-entrada-logo--b" data-a>${logoB()}</div>
+        </div>
+      </div>`,
+  },
+
+  /* ───────────── Ruta B ───────────── */
+  {
+    id: 'b-concepto',
+    name: 'Ruta B · Concepto',
+    look: 'rb',
+    theme: 'light',
+    bg: '#EFE9E1',
+    stage: `
+      ${barraB('01 · CONCEPTO')}
+      <div class="rb-concepto">
+        <div class="rb-concepto-copy">
+          <h2 class="rb-title" data-a>De frente<br /><span>y de cerca.</span></h2>
+          <p class="rb-lead" data-a>La marca es Gaby en su ambiente real. <b>De frente</b>: la empresaria en estudio, mirando a cámara. <b>De cerca</b>: su día a día en restaurantes, eventos y trabajo. La foto manda; el diseño acompaña con tipografía limpia y pocos recursos.</p>
+          <ul class="rb-pilares" data-a>
+            <li><b>Solidez y experiencia</b> → De frente: estudio, color o B&N, mirada directa.</li>
+            <li><b>Empatía y entendimiento</b> → De cerca: ambiente real, sonrisa, equipo.</li>
+            <li><b>Apoyo</b> → titulares que explican una idea de negocio.</li>
+          </ul>
+          <div class="rb-notas" data-a>
+            <p><span>PROPORCIÓN FOTOGRÁFICA</span><b>80 % color real · 20 % B&N</b> como acento. Fotos completas, sin recortes ni fondos borrados.</p>
+            <p><span>RIESGO A EVITAR · INFLUENCER</span>La foto protagoniza, pero cada pieza lleva una idea de negocio.</p>
           </div>
         </div>
-      </div>`,
-  },
-  {
-    id: 'ruta-b',
-    name: 'Ruta B · De frente y de cerca',
-    look: 'rb',
-    theme: 'light',
-    bg: '#EDEDEB',
-    stage: `
-      <div class="hero hero--b">
-        <div class="hero-copy">
-          ${label('SEGUNDA PRESENTACIÓN · RUTA B · DE FRENTE Y DE CERCA', 'ac-b')}
-          <h1 class="b-hero-title" data-a><b>De frente</b><i>y de cerca.</i></h1>
-          <p class="lead" data-a>Aquí <b>la marca eres tú</b>, en dos registros que se alternan. <b>De frente</b> es la empresaria que opina con criterio. <b>De cerca</b> es la persona que trabaja, sonríe y tiene un equipo detrás.</p>
-          <p class="why why--b" data-a><b>Por qué la pensamos para ti:</b> en tus videos hablas mirando a cámara y se te ve trabajando con tu equipo. Esta ruta no te esconde detrás del diseño: el reconocimiento lo dan tu cara y tus palabras.</p>
+        <div class="rb-mood" data-a>
+          ${foto('b-foto-1')}${foto('b-foto-2')}${foto('b-foto-3')}${foto('b-foto-4')}
         </div>
-        <figure class="b-hero-figure" data-a>
-          <span class="b-hero-word">GABY</span>
-          ${img('b-estudio-recorte', 'b-hero-cut')}
-        </figure>
       </div>`,
   },
   {
-    id: 'ruta-b-registros',
-    name: 'Ruta B · Dos registros',
-    look: 'rb',
-    theme: 'light',
-    bg: '#FFFFFF',
-    stage: `
-      <header class="sec-head">
-        ${label('RUTA B · DOS REGISTROS QUE SE ALTERNAN', 'ac-b')}
-        <h2 class="b-title" data-a>Una sola Gaby, <i>dos distancias.</i></h2>
-      </header>
-      <div class="registros">
-        <article class="registro" data-a>
-          <div class="registro-photos">${img('b-estudio-recorte', 'reg-cut')}${img('gaby-lentes-bn')}</div>
-          <span class="b-tag">DE FRENTE</span>
-          <p><b>Solidez y experiencia.</b> Estudio, fondo gris liso, blanco y negro. Postura firme, mirada a cámara, ropa sastre. Para tu opinión y tu criterio.</p>
-        </article>
-        <article class="registro registro--cerca" data-a>
-          <div class="registro-photos">${img('b-pared-rosa')}${img('b-detras-camara')}</div>
-          <span class="b-tag b-tag--rosa">DE CERCA</span>
-          <p><b>Empatía y entendimiento.</b> Color natural y cálido. Sonrisa, gesto, trabajando o con el equipo detrás. Para tu historia y tu proceso.</p>
-        </article>
-        <aside class="riesgo" data-a>
-          <span class="b-mono">RIESGO A EVITAR · INFLUENCER</span>
-          <p>La foto te protagoniza, pero cada pieza lleva una idea de negocio. Nada de frases motivacionales, lujo o lifestyle sin contenido.</p>
-          <span class="b-mono">LA REGLA</span>
-          <p>Titular en primera persona, una frase de tu voz y un rótulo. Una foto por pieza. Tu cara nunca tapada.</p>
-        </aside>
-      </div>`,
-  },
-  {
-    id: 'ruta-b-sistema',
+    id: 'b-sistema',
     name: 'Ruta B · Sistema',
     look: 'rb',
     theme: 'light',
     bg: '#FFFFFF',
     stage: `
-      <div class="dir">
-        <div class="dir-copy">
-          ${label('RUTA B · COLOR, LETRA Y FOTO', 'ac-b')}
-          <h2 class="b-title" data-a>Hablo claro. <i>Y de cerca.</i></h2>
-          <div class="swatches" data-a>
-            <span style="--c:#68002C"><b>Beet Red</b>Autoridad</span>
-            <span style="--c:#441910"><b>Rum Raisin</b>Texto</span>
-            <span style="--c:#FFF8D5" class="sw-line"><b>Lemon Icing</b>La hoja</span>
-            <span style="--c:#E098AC"><b>Sea Pink</b>Cercanía</span>
-            <span style="--c:#A6C9DD"><b>Crystal Blue</b>Datos</span>
-            <span style="--c:#EDEDEB" class="sw-line"><b>Gris estudio</b>De frente</span>
+      ${barraB('02 · COLOR, LETRA Y MARCA')}
+      <div class="sis">
+        <div class="sis-col">
+          <h2 class="rb-title rb-title--m" data-a>El color lo pone <span>la foto.</span></h2>
+          <div class="paleta paleta--b" data-a>
+            <span style="--c:#FFF3A3"><b>Crema luz</b>Titulares sobre foto.</span>
+            <span style="--c:#1E1714"><b>Tinta</b>Texto y líneas.</span>
+            <span style="--c:#EFE9E1"><b>Arena</b>Fondos neutros.</span>
+            <span style="--c:#FFFFFF" class="linea"><b>Blanco</b>Texto sobre foto oscura.</span>
+            <span style="--c:#5E0B2B"><b>Vino</b>Solo 1 palabra resaltada.</span>
           </div>
-          <div class="type-specs" data-a>
-            <p class="b-font ts-big">HABLO CLARO. <i>y de cerca.</i></p>
-            <p><b>Inter Tight 900</b> titulares directos · <i>Itálica</i> tu voz y tus citas · <b class="b-mono">DM MONO</b> anotaciones y etiquetas</p>
-            <p><b>Tu paleta:</b> el Sea Pink dialoga con la pared fucsia de tus videos. <b>Marca:</b> tu logo original en el pie y en el perfil; nunca sobre tu cara.</p>
+          <div class="tipos tipos--b" data-a>
+            <p class="tipo-inter">Inter Tight ExtraBold <small>Titulares y nombre · tracking cerrado</small></p>
+            <p class="tipo-cond">Archivo condensada · apoyo y bajadas</p>
+            <p class="tipo-mono">DM MONO · ETIQUETAS, NÚMEROS, LÍNEAS</p>
           </div>
         </div>
-        <div class="dir-piece" data-a>${P.bHola}</div>
+        <div class="sis-marca" data-a>
+          <div class="marca-par">
+            <div class="marca marca--arena">${logoB()}</div>
+            <div class="marca marca--foto">${foto('b-foto-5')}${logoB()}</div>
+          </div>
+          <ul class="reglas">
+            <li>Negro sobre fondos claros, blanco sobre foto. Siempre chico, en el pie; nunca sobre la cara.</li>
+            <li>Foto completa a sangre; una línea fina con etiquetas arriba.</li>
+            <li>Titular en una zona sin información (cielo, pared, piso); degradé solo donde hay texto.</li>
+            <li>Pie: @usuario + logo. Una idea de negocio por pieza.</li>
+          </ul>
+        </div>
       </div>`,
   },
   {
-    id: 'ruta-b-piezas',
+    id: 'b-piezas',
     name: 'Ruta B · Publicaciones',
     look: 'rb',
     theme: 'light',
-    bg: '#FFF8D5',
+    bg: '#EFE9E1',
     stage: `
-      <header class="sec-head sec-head--row">
-        ${label('RUTA B · ASÍ SE VERÍAN TUS PUBLICACIONES', 'ac-b')}
-        <p class="lead lead--side" data-a>De cerca con anotaciones, de cerca con la hoja y de frente con tu pregunta. Siempre primera persona, presente y frases cortas.</p>
-      </header>
-      <div class="trio">
-        <div data-a>${P.bAuto}</div>
-        <div data-a>${P.bCuesta}</div>
-        <div data-a>${P.bOpinion}</div>
+      ${barraB('03 · PUBLICACIONES')}
+      <div class="galeria galeria--reel">
+        <div data-a>${pieza('b-gaby-sin-fronteras')}</div>
+        <div data-a>${pieza('b-antes-del-cafe')}</div>
+        <div data-a>${pieza('b-revista')}</div>
+        <div data-a>${reel('b-reel-nadie')}</div>
       </div>`,
   },
   {
-    id: 'ruta-b-perfil',
+    id: 'b-piezas-2',
+    name: 'Ruta B · Más publicaciones',
+    look: 'rb',
+    theme: 'dark',
+    bg: '#1E1714',
+    stage: `
+      ${barraB('04 · MÁS PUBLICACIONES')}
+      <div class="galeria galeria--4">
+        <div data-a>${pieza('b-una-nota')}</div>
+        <div data-a>${pieza('b-detras')}</div>
+        <div data-a>${pieza('b-episodio-12')}</div>
+        <div data-a>${pieza('b-margen-real')}</div>
+      </div>
+      <ul class="rb-titulares" data-a>
+        <li><span>AFIRMACIÓN</span>Tener un negocio funcionando no es tenerlo <mark>bien gestionado.</mark></li>
+        <li><span>PREGUNTA</span>¿Funciona o está bien gestionado?</li>
+        <li><span>RUTINA</span>Antes del café, los números.</li>
+      </ul>`,
+  },
+  {
+    id: 'b-perfil',
     name: 'Ruta B · Tu perfil',
     look: 'rb',
     theme: 'light',
-    bg: '#EDEDEB',
+    bg: '#EFE9E1',
     stage: `
+      ${barraB('05 · TU PERFIL')}
       <div class="perfil">
-        <div class="ig ig--b" data-a>
-          <div class="ig-head">
-            <b>gabysinfronteras</b>
-            <div class="ig-row">
-              <span class="ig-avatar ig-avatar--b">${img('b-pared-rosa')}</span>
-              <span class="ig-stat"><b>521 mil</b>seguidores</span><span class="ig-stat"><b>4904</b>seguidos</span>
-            </div>
-            <p class="ig-bio"><b>Gaby Rivero · Empresaria</b><br />Te cuento de frente lo que aprendí construyendo negocios desde cero.<br /><span class="ig-cta ig-cta--b">↓ Diagnóstico empresarial</span></p>
-            <div class="ig-hl ig-hl--b"><span><i class="hb-1">FRENTE</i>Opinión</span><span><i class="hb-2">CERCA</i>Historia</span><span><i class="hb-3">DETRÁS</i>Equipo</span><span><i class="hb-4">CASOS</i>Trayectoria</span><span><i class="hb-5">YO</i>Sobre mí</span></div>
-          </div>
-          <div class="ig-grid">${P.gridB}</div>
-        </div>
+        <div class="perfil-img perfil-img--b" data-a>${foto('b-perfil-tarjeta')}</div>
         <div class="perfil-copy">
-          ${label('RUTA B · ASÍ SE VERÍA TU PERFIL', 'ac-b')}
-          <h2 class="b-title" data-a>Tú al frente, <i>el sistema detrás.</i></h2>
-          <p class="lead" data-a><b>Ritmo:</b> alterna De frente (estudio, blanco y negro) y De cerca (color, sonrisa, trabajo). Una foto por pieza, siempre con un titular directo en primera persona.</p>
-          <p class="lead" data-a><b>Destacados</b> por registro: Opinión, Historia, Equipo, Trayectoria y Sobre mí. <b>Bio:</b> hablas tú, en primera persona.</p>
-          <p class="why why--b" data-a><b>Para hacerla posible:</b> hoy tenemos material De cerca (fotogramas de tus reels). De frente necesita una sesión corta de estudio.</p>
+          <h2 class="rb-title rb-title--m" data-a>Tú al frente, <span>el sistema detrás.</span></h2>
+          <dl class="perfil-reglas" data-a>
+            <div><dt>Ritmo</dt><dd>Alterna De frente (estudio) y De cerca (ambiente real). 80 % color, 20 % B&N.</dd></div>
+            <div><dt>Una foto por pieza</dt><dd>Siempre con un titular directo en primera persona.</dd></div>
+            <div><dt>Bio</dt><dd>Empresaria gastronómica. Cómo se gestiona un negocio de verdad: números, equipo y decisiones.</dd></div>
+            <div><dt>Avatar</dt><dd>Retrato de estudio, con lentes y mirada a cámara.</dd></div>
+          </dl>
         </div>
       </div>`,
   },
 
-  /* ───────────── Cierre (neutral) ───────────── */
+  /* ───────────── Plugin · cierre ───────────── */
   {
     id: 'lado-a-lado',
     name: 'Lado a lado',
-    look: 'neutral',
-    theme: 'light',
-    bg: NEUTRO,
+    look: 'plugin',
+    theme: 'dark',
+    bg: PLUGIN_BG,
     stage: `
-      <header class="sec-head sec-head--row">
-        ${label('LADO A LADO')}
-        <h2 class="n-title n-title--m" data-a>Tu mismo mensaje, en cada ruta.</h2>
+      <header class="p-head">
+        ${eyebrow('LADO A LADO')}
+        <h2 class="p-title p-title--m" data-a>DOS RUTAS. <span class="p-outline">UNA SOLA GABY.</span></h2>
       </header>
       <div class="vs">
-        <div class="vs-piece" data-a>${P.aEntiende}<span class="label">RUTA A · AUTORIDAD EDITORIAL</span></div>
-        <table class="vs-table" data-a>
-          <thead><tr><th></th><th>Ruta A</th><th>Ruta B</th></tr></thead>
+        <div class="vs-col vs-col--a" data-a>
+          <div class="vs-logo">${logoA('blanco')}</div>
+          ${pieza('a-necesito-mas')}
+        </div>
+        <table class="vs-tabla" data-a>
+          <thead><tr><th></th><th>RUTA A</th><th>RUTA B</th></tr></thead>
           <tbody>
-            <tr><th>La idea</th><td>Ordenar la casa</td><td>Gaby es la marca</td></tr>
-            <tr><th>Protagonista</th><td>Tu criterio, que corrige</td><td>Tú, de frente y de cerca</td></tr>
-            <tr><th>Titulares</th><td>Anton en mayúsculas</td><td>Inter Tight, primera persona</td></tr>
-            <tr><th>Color</th><td>Tinta, naranja profundo y resaltador</td><td>Vino, rosa y crema</td></tr>
-            <tr><th>Foto</th><td>Blanco y negro, recortada</td><td>Estudio en B&N y color natural</td></tr>
-            <tr><th>Se siente</th><td>Un póster editorial</td><td>Una conversación contigo</td></tr>
-            <tr><th>Necesita</th><td>Tu firma manuscrita</td><td>Una sesión de estudio</td></tr>
+            <tr><th>Idea</th><td>Ordenar la casa</td><td>De frente y de cerca</td></tr>
+            <tr><th>Protagonista</th><td>Tu criterio, que corrige</td><td>Tú, en tu ambiente real</td></tr>
+            <tr><th>Foto</th><td>Blanco y negro, recortada</td><td>Color real, completa</td></tr>
+            <tr><th>Letra</th><td>Anton + tu mano</td><td>Inter Tight + DM Mono</td></tr>
+            <tr><th>Color</th><td>Tinta, profundo y resaltador</td><td>Arena, crema y vino</td></tr>
+            <tr><th>Se siente</th><td>Un cuaderno corregido</td><td>Una revista sobre ti</td></tr>
+            <tr><th>Necesita</th><td>Licencia de la letra a mano</td><td>Una sesión de fotos en estudio</td></tr>
           </tbody>
         </table>
-        <div class="vs-piece" data-a>${P.bHola}<span class="label">RUTA B · DE FRENTE Y DE CERCA</span></div>
-      </div>`,
-  },
-  {
-    id: 'elige',
-    name: 'Ahora eliges tú',
-    look: 'neutral',
-    theme: 'light',
-    bg: NEUTRO,
-    stage: `
-      <header class="sec-head">
-        ${label('TU DECISIÓN')}
-        <h2 class="n-title n-title--m" data-a>Ahora eliges tú, Gaby.</h2>
-        <p class="n-lead" data-a>No hay una respuesta correcta: las dos funcionan. Quédate con la que sientas más tuya cuando te imagines publicando con ella todos los días.</p>
-      </header>
-      <div class="choose">
-        <article class="choice choice--1" data-a>
-          <span class="n-num">A</span>
-          <h3 class="a-font">AUTORIDAD EDITORIAL</h3>
-          <p>Elígela si quieres que tu perfil se reconozca de lejos: contundente, gráfico y con tu mano corrigiendo.</p>
-          <button type="button" class="choice-btn" data-pick="1">Me quedo con la Ruta A</button>
-        </article>
-        <article class="choice choice--2" data-a>
-          <span class="n-num">B</span>
-          <h3 class="b-font">De frente <i>y de cerca</i></h3>
-          <p>Elígela si quieres que tu perfil se sienta como hablar contigo: cercano, en primera persona y contigo al frente.</p>
-          <button type="button" class="choice-btn" data-pick="2">Me quedo con la Ruta B</button>
-        </article>
-        <aside class="pending" data-a>
-          <span class="label">PARA CERRAR, NECESITAMOS</span>
-          <ul>
-            <li>Si eliges la A: tu firma manuscrita y la licencia de la letra a mano.</li>
-            <li>Si eliges la B: una sesión corta de estudio con fondo gris para el registro De frente.</li>
-            <li>En las dos: fotos trabajando, con tus lentes y sin platos de fondo.</li>
-          </ul>
-          <p class="picked" aria-live="polite"></p>
-        </aside>
+        <div class="vs-col vs-col--b" data-a>
+          <div class="vs-logo">${logoB()}</div>
+          ${pieza('b-gaby-sin-fronteras')}
+        </div>
       </div>
-      <footer class="credit" data-a>${img('plugin-logo', 'credit-logo').replace('.webp', '.png')}<span>Propuesta de Plugin Creativo · Diciembre 2026</span></footer>
+      <footer class="p-firma p-firma--fin" data-a>${plugin()}<span>Propuesta de Plugin Creativo · Diciembre 2026</span></footer>
       <button class="to-top" type="button" aria-label="Volver al inicio" data-a><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>`,
   },
 ]

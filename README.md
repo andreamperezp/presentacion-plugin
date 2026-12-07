@@ -1,13 +1,9 @@
-# Gaby Sin Fronteras · Ordenar la casa
+# Gaby Sin Fronteras · Dos rutas
 
-Landing de presentación de las propuestas de identidad para @gabysinfronteras.
-Presenta las dos rutas (A · Autoridad editorial y B · De frente y de cerca), las compara y termina con la elección de la clienta.
-
-Mismo motor que la presentación de Plugin Creativo × Screamfield (rama `plugin-nebrija`):
-Vite + TypeScript, GSAP y Lenis. En escritorio cada sección es una "cortina" de 1920 × 1080 que se escala;
-en móvil y tablet (hasta 1024 px o tablet en vertical) se convierte en una web en columna con scroll normal.
-
-## Uso
+Landing de presentación de las dos rutas de identidad para @gabysinfronteras, hecha por Plugin Creativo.
+Mismo motor que la presentación de Plugin Creativo × Screamfield (rama `plugin-nebrija`): Vite + TypeScript, GSAP y Lenis.
+En escritorio cada sección es una "cortina" de 1920 × 1080 que se escala; en móvil y tablet (hasta 1024 px o tablet en vertical)
+se convierte en una web en columna con scroll normal.
 
 ```bash
 npm install
@@ -15,25 +11,22 @@ npm run dev      # desarrollo
 npm run build    # carpeta estática en dist/
 ```
 
-Teclado: ← → ↑ ↓, Espacio, PageUp/PageDown, Inicio/Fin y `F` para pantalla completa. La URL guarda la sección (`#5`).
+## Tres mundos
+
+- **Plugin** (nuestra voz): fondo oscuro con brillos azul y verde, Unbounded + DM Sans. Apertura, lo que vimos, entradas a cada ruta y cierre.
+- **Ruta A · Ordenar la casa**: Tinta, naranja y Anton + Archivo. Barra «RUTA A» fija arriba en todas sus secciones.
+- **Ruta B · De frente y de cerca**: arena, vino y Inter Tight + DM Mono. Barra «RUTA B» fija arriba en todas sus secciones.
+
+Abajo a la izquierda, una etiqueta indica siempre en qué mundo estás.
 
 ## Secciones
 
-Introducción y cierre con una voz neutral (Instrument Serif + Manrope, fondo piedra); cada ruta con su propia identidad.
-
-1. Hola, Gaby: cómo llegamos a las propuestas (perfil, voz, imagen, historia).
-2. Qué vas a ver: las dos presentaciones, con enlace a cada una.
-3. Antes de la A: anticipa que empieza la primera propuesta.
-4–8. Ruta A · Autoridad editorial («Ordenar la casa»): portada, estructura y mano, sistema, publicaciones y perfil.
-9. Antes de la B: anticipa que empieza la segunda propuesta.
-10–14. Ruta B · De frente y de cerca: portada, dos registros, sistema, publicaciones y perfil.
-15. Lado a lado: el mismo mensaje en cada ruta y tabla comparativa.
-16. Ahora eliges tú: botones para elegir y lo que falta para cerrar.
+1. Dos rutas para Gaby · 2. Te escuchamos · 3. Entrada a la Ruta A · 4–9. Ruta A (concepto, sistema, publicaciones ×3, perfil) ·
+10. Entrada a la Ruta B · 11–15. Ruta B (concepto, sistema, publicaciones ×2, perfil) · 16. Lado a lado.
 
 ## Dónde cambiar cosas
 
-- `src/slides.ts`: textos y estructura de cada sección.
-- `src/pieces.ts`: piezas de Instagram reconstruidas en HTML (escalan con su ancho, unidades `cqw`).
-- `src/marks.ts`: trazos a mano en SVG que se dibujan al entrar cada sección.
-- `public/img/`: fotos extraídas de los PDF (recortes en blanco y negro con transparencia y versiones en color).
-- La letra manuscrita es Herr Von Muellerhoff (Google Fonts) como sustituta de Autography, cuya licencia está pendiente.
+- `src/slides.ts`: textos y estructura.
+- `public/piezas/`: piezas exportadas tal cual de los PDF de cada ruta (no se recortan ni deforman). Los reels se muestran dentro de un teléfono.
+- `public/logos/`: logo de la Ruta A (PNG con transparencia, en tinta y en blanco) y de la Ruta B (SVG).
+- `public/brand/`: logo de Plugin.
